@@ -108,6 +108,10 @@ pub struct Video {
     #[serde(rename = "timelineError")]
     #[serde(default = "default_timeline_error")]
     pub timeline_error: String,
+    /// Ready renditions of the video, lowest resolution first.
+    #[serde(rename = "renditions")]
+    #[serde(default = "default_renditions")]
+    pub renditions: Vec<crate::models::VideoRendition>,
 }
 
 fn default_id() -> String {
@@ -208,6 +212,10 @@ fn default_timeline_status() -> crate::enums::VideoTimelineStatus {
 
 fn default_timeline_error() -> String {
     "".to_string()
+}
+
+fn default_renditions() -> Vec<crate::models::VideoRendition> {
+    serde_json::from_value(serde_json::json!([])).unwrap()
 }
 
 impl Video {
@@ -335,6 +343,11 @@ impl Video {
     pub fn timeline_error(&self) -> &String {
         &self.timeline_error
     }
+
+    /// Get renditions
+    pub fn renditions(&self) -> &Vec<crate::models::VideoRendition> {
+        &self.renditions
+    }
 }
 
 #[cfg(test)]
@@ -369,6 +382,7 @@ mod tests {
         let _ = _model.audio_sample_rate();
         let _ = _model.timeline_status();
         let _ = _model.timeline_error();
+        let _ = _model.renditions();
     }
 
     #[test]

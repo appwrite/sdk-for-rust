@@ -231,8 +231,6 @@ pub enum ProjectKeyScopes {
     PresencesRead,
     #[serde(rename = "presences.write")]
     PresencesWrite,
-    #[serde(rename = "videos.play")]
-    VideosPlay,
     #[serde(rename = "videos.read")]
     VideosRead,
     #[serde(rename = "videos.write")]
@@ -397,7 +395,6 @@ impl ProjectKeyScopes {
             ProjectKeyScopes::ReviewsWrite => "reviews.write",
             ProjectKeyScopes::PresencesRead => "presences.read",
             ProjectKeyScopes::PresencesWrite => "presences.write",
-            ProjectKeyScopes::VideosPlay => "videos.play",
             ProjectKeyScopes::VideosRead => "videos.read",
             ProjectKeyScopes::VideosWrite => "videos.write",
             ProjectKeyScopes::DedicatedDatabasesExecute => "dedicatedDatabases.execute",
