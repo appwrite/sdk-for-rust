@@ -24,12 +24,11 @@ impl Videos {
         &self.client
     }
 
-    /// Get a list of videos in the current project. Sessions receive only videos
-    /// they can read according to each video's `$permissions`. API keys and admins
-    /// receive the full project catalog. Playback uses the same document read ACL
-    /// plus the `videos.play` (or `videos.read`) scope: a guest can stream a video
-    /// that grants `read("any")` or `read("guests")` even though guests lack
-    /// `videos.read` and will not see it in this list.
+    /// Get a list of videos in the current project. Sessions and guests receive
+    /// only videos they can read according to each video's `$permissions`. API
+    /// keys and admins receive the full project catalog. Each video includes its
+    /// ready renditions. Guests hold `videos.read`, so a video that grants
+    /// `read("any")` or `read("guests")` appears in this list and can be streamed.
     pub async fn list(
         &self,
         queries: Option<Vec<String>>,
@@ -67,8 +66,8 @@ impl Videos {
     /// `permissions` array sets the video document ACL (list, get, update, delete,
     /// manage child resources, and playback). By default, only the current user is
     /// granted all permissions; API keys and admins create with empty permissions
-    /// when omitted. Guests with `videos.play` can stream when the video grants
-    /// them read (`read("any")` or `read("guests")`).
+    /// when omitted. Guests can stream when the video grants them read
+    /// (`read("any")` or `read("guests")`).
     ///
     /// Uploaded caption files stay listed alongside auto-extracted tracks for the
     /// same language; when the current default is an auto-extracted track with
@@ -120,7 +119,7 @@ impl Videos {
     }
 
     /// Get a video by its unique ID. This endpoint response returns a JSON object
-    /// with the video metadata.
+    /// with the video metadata, including ready renditions.
     pub async fn get(
         &self,
         video_id: impl Into<String>,
@@ -425,9 +424,9 @@ impl Videos {
     /// playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
     /// player to begin adaptive playback.
     ///
-    /// Guests can request this URL when they hold `videos.play` (or `videos.read`)
-    /// **and** the video document grants them read. A video with `read("any")` or
-    /// `read("guests")` is playable without a session.
+    /// Guests can request this URL when they hold `videos.read` **and** the video
+    /// document grants them read. A video with `read("any")` or `read("guests")`
+    /// is playable without a session.
     ///
     /// For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
     /// Both masters point at the same fMP4 segment set.
@@ -462,9 +461,9 @@ impl Videos {
     /// playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
     /// player to begin adaptive playback.
     ///
-    /// Guests can request this URL when they hold `videos.play` (or `videos.read`)
-    /// **and** the video document grants them read. A video with `read("any")` or
-    /// `read("guests")` is playable without a session.
+    /// Guests can request this URL when they hold `videos.read` **and** the video
+    /// document grants them read. A video with `read("any")` or `read("guests")`
+    /// is playable without a session.
     ///
     /// For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
     /// Both masters point at the same fMP4 segment set.
@@ -499,9 +498,9 @@ impl Videos {
     /// playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
     /// player to begin adaptive playback.
     ///
-    /// Guests can request this URL when they hold `videos.play` (or `videos.read`)
-    /// **and** the video document grants them read. A video with `read("any")` or
-    /// `read("guests")` is playable without a session.
+    /// Guests can request this URL when they hold `videos.read` **and** the video
+    /// document grants them read. A video with `read("any")` or `read("guests")`
+    /// is playable without a session.
     ///
     /// For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
     /// Both masters point at the same fMP4 segment set.
@@ -536,9 +535,9 @@ impl Videos {
     /// playlist (`master.m3u8`) or a DASH MPD (`master.mpd`). Hand this URL to a
     /// player to begin adaptive playback.
     ///
-    /// Guests can request this URL when they hold `videos.play` (or `videos.read`)
-    /// **and** the video document grants them read. A video with `read("any")` or
-    /// `read("guests")` is playable without a session.
+    /// Guests can request this URL when they hold `videos.read` **and** the video
+    /// document grants them read. A video with `read("any")` or `read("guests")`
+    /// is playable without a session.
     ///
     /// For CMAF renditions, use `getCmafHlsManifest` or `getCmafDashManifest`.
     /// Both masters point at the same fMP4 segment set.
@@ -572,8 +571,8 @@ impl Videos {
     /// Get the playable caption resource for a video output: an HLS captions
     /// playlist, or the WebVTT file itself for DASH.
     ///
-    /// Guests can request this URL when they hold `videos.play` (or `videos.read`)
-    /// **and** the video document grants them read.
+    /// Guests can request this URL when they hold `videos.read` **and** the video
+    /// document grants them read.
     pub async fn get_caption_manifest(
         &self,
         video_id: impl Into<String>,
@@ -801,8 +800,8 @@ impl Videos {
     /// Get a single thumbnail sheet from a video's timeline as an image. You can
     /// resize the returned image and choose its output format.
     ///
-    /// Guests can request this URL when they hold `videos.play` (or `videos.read`)
-    /// **and** the video document grants them read.
+    /// Guests can request this URL when they hold `videos.read` **and** the video
+    /// document grants them read.
     pub async fn get_thumbnail(
         &self,
         video_id: impl Into<String>,
@@ -861,9 +860,9 @@ impl Videos {
     /// Audio-only sources produce no timeline and this endpoint returns
     /// `video_timelines_not_found`.
     ///
-    /// Guests can request this URL when they hold `videos.play` (or `videos.read`)
-    /// **and** the video document grants them read. A video with `read("any")` or
-    /// `read("guests")` is playable without a session.
+    /// Guests can request this URL when they hold `videos.read` **and** the video
+    /// document grants them read. A video with `read("any")` or `read("guests")`
+    /// is playable without a session.
     pub async fn get_timeline(&self, video_id: impl Into<String>) -> crate::error::Result<Vec<u8>> {
         let params = HashMap::new();
         let mut api_headers = HashMap::new();
