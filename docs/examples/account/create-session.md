@@ -12,7 +12,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let account = Account::new(&client);
 
     let result = account.create_session(
-        "<USER_ID>",
+        "<TOKEN_ID>",
         "<SECRET>"
     ).await?;
 

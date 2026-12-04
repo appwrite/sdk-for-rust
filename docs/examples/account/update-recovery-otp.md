@@ -12,7 +12,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let account = Account::new(&client);
 
     let result = account.update_recovery_otp(
-        "<USER_ID>",
+        "<TOKEN_ID>",
         "<SECRET>",
         "password"
     ).await?;
