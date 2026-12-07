@@ -1088,9 +1088,10 @@ impl Account {
     /// Use this endpoint to complete the user password recovery process using the
     /// 6-digit code that was emailed by
     /// [createRecoveryOTP](https://appwrite.io/docs/references/cloud/client-web/account#createRecoveryOTP).
-    /// Pass the **userId** of the user along with the **secret** code from the
-    /// email and the new **password** to set. If confirmed, this route will return
-    /// a 200 status code, the code is consumed and the user's password is updated.
+    /// Pass the token's `$id` that createRecoveryOTP returned as **tokenId**,
+    /// along with the **secret** code from the email and the new **password** to
+    /// set. If confirmed, this route will return a 200 status code, the code is
+    /// consumed and the user's password is updated.
     ///
     /// The new password must satisfy the project's enabled password policies,
     /// including custom deny lists. Dictionary entries match the entire password
@@ -1101,12 +1102,12 @@ impl Account {
     /// credentials unchanged and the recovery token usable.
     pub async fn update_recovery_otp(
         &self,
-        user_id: impl Into<String>,
+        token_id: impl Into<String>,
         secret: impl Into<String>,
         password: impl Into<String>,
     ) -> crate::error::Result<crate::models::Token> {
         let mut params = HashMap::new();
-        params.insert("userId".to_string(), json!(user_id.into()));
+        params.insert("tokenId".to_string(), json!(token_id.into()));
         params.insert("secret".to_string(), json!(secret.into()));
         params.insert("password".to_string(), json!(password.into()));
         let mut api_headers = HashMap::new();
@@ -1321,6 +1322,9 @@ impl Account {
     /// Use this endpoint to create a session from token. Provide the **userId**
     /// and **secret** parameters from the successful response of authentication
     /// flows initiated by token creation. For example, magic URL and phone login.
+    /// The **userId** can be the account's ID, or the `$id` of the token a token
+    /// creation method returned. A secret only works with its own token, or with
+    /// the account's ID.
     pub async fn update_magic_url_session(
         &self,
         user_id: impl Into<String>,
@@ -1343,6 +1347,9 @@ impl Account {
     /// Use this endpoint to create a session from token. Provide the **userId**
     /// and **secret** parameters from the successful response of authentication
     /// flows initiated by token creation. For example, magic URL and phone login.
+    /// The **userId** can be the account's ID, or the `$id` of the token a token
+    /// creation method returned. A secret only works with its own token, or with
+    /// the account's ID.
     pub async fn update_phone_session(
         &self,
         user_id: impl Into<String>,
@@ -1362,16 +1369,19 @@ impl Account {
             .await
     }
 
-    /// Use this endpoint to create a session from token. Provide the **userId**
-    /// and **secret** parameters from the successful response of authentication
-    /// flows initiated by token creation. For example, magic URL and phone login.
+    /// Use this endpoint to create a session from token. Provide the **tokenId**
+    /// and **secret** parameters from authentication flows initiated by token
+    /// creation: the token's `$id` from email and phone token creation, or the
+    /// `tokenId` and `secret` query parameters a magic URL or OAuth2 token
+    /// redirect adds. A secret only works with its own token. **tokenId** replaces
+    /// the earlier **userId** parameter, which the API still accepts in its place.
     pub async fn create_session(
         &self,
-        user_id: impl Into<String>,
+        token_id: impl Into<String>,
         secret: impl Into<String>,
     ) -> crate::error::Result<crate::models::Session> {
         let mut params = HashMap::new();
-        params.insert("userId".to_string(), json!(user_id.into()));
+        params.insert("tokenId".to_string(), json!(token_id.into()));
         params.insert("secret".to_string(), json!(secret.into()));
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());
@@ -1492,10 +1502,10 @@ impl Account {
 
     /// Sends the user an email with a secret key for creating a session. If the
     /// email address has never been used, a **new account is created** using the
-    /// provided `userId`. Otherwise, if the email address is already attached to
-    /// an account, the **user ID is ignored**. Then, the user will receive an
-    /// email with the one-time password. Use the returned user ID and secret and
-    /// submit a request to the [POST
+    /// provided `userId`. Otherwise, the existing account keeps its own ID, and
+    /// the response doesn't reveal whether the address has an account. Then, the
+    /// user will receive an email with the one-time password. Pass the returned
+    /// token's `$id` as **tokenId**, with the secret, in a request to the [POST
     /// /v1/account/sessions/token](https://appwrite.io/docs/references/cloud/client-web/account#createSession)
     /// endpoint to complete the login process. The secret sent to the user's email
     /// is valid for 15 minutes.
@@ -1527,10 +1537,12 @@ impl Account {
     }
 
     /// Sends the user an email with a secret key for creating a session. If the
-    /// provided user ID has not been registered, a new user will be created. When
-    /// the user clicks the link in the email, the user is redirected back to the
-    /// URL you provided with the secret key and userId values attached to the URL
-    /// query string. Use the query string parameters to submit a request to the
+    /// email address has never been used, a new user is created with the provided
+    /// `userId`. Otherwise, the existing account keeps its own ID, and the
+    /// response doesn't reveal whether the address has an account. When the user
+    /// clicks the link in the email, the user is redirected back to the URL you
+    /// provided with the `tokenId` and `secret` values attached to the URL query
+    /// string. Pass them as **tokenId** and **secret** to submit a request to the
     /// [POST
     /// /v1/account/sessions/token](https://appwrite.io/docs/references/cloud/client-web/account#createSession)
     /// endpoint to complete the login process. The link sent to the user's email
@@ -1571,11 +1583,11 @@ impl Account {
     /// first. Use the success and failure arguments to provide a redirect URL's
     /// back to your app when login is completed.
     ///
-    /// If authentication succeeds, `userId` and `secret` of a token will be
-    /// appended to the success URL as query parameters. These can be used to
-    /// create a new session using the [Create
+    /// If authentication succeeds, the `tokenId` and `secret` of a token will be
+    /// appended to the success URL as query parameters. Pass them as **tokenId**
+    /// and **secret** to the [Create
     /// session](https://appwrite.io/docs/references/cloud/client-web/account#createSession)
-    /// endpoint.
+    /// endpoint to create a new session.
     ///
     /// If there is already an active session, the OAuth2 identity is attached to
     /// the logged-in account and that session stays active until the token is
@@ -1671,8 +1683,11 @@ impl Account {
     }
 
     /// Sends the user an SMS with a secret key for creating a session. If the
-    /// provided user ID has not be registered, a new user will be created. Use the
-    /// returned user ID and secret and submit a request to the [POST
+    /// phone number has never been used, a new user is created with the provided
+    /// `userId`. Otherwise, the existing account keeps its own ID, and the
+    /// response doesn't reveal whether the number has an account. Pass the
+    /// returned token's `$id` as **tokenId**, with the secret, in a request to the
+    /// [POST
     /// /v1/account/sessions/token](https://appwrite.io/docs/references/cloud/client-web/account#createSession)
     /// endpoint to complete the login process. The secret sent to the user's phone
     /// is valid for 15 minutes.
