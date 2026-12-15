@@ -542,6 +542,8 @@ pub mod video_caption;
 pub use video_caption::VideoCaption;
 pub mod activity_event;
 pub use activity_event::ActivityEvent;
+pub mod runtime_log;
+pub use runtime_log::RuntimeLog;
 pub mod additional_resource;
 pub use additional_resource::AdditionalResource;
 pub mod analytics_annotation;
@@ -702,6 +704,8 @@ pub mod oauth2_consent_token_list;
 pub use oauth2_consent_token_list::Oauth2ConsentTokenList;
 pub mod activity_event_list;
 pub use activity_event_list::ActivityEventList;
+pub mod runtime_log_list;
+pub use runtime_log_list::RuntimeLogList;
 pub mod analytics_property_list;
 pub use analytics_property_list::AnalyticsPropertyList;
 pub mod analytics_annotation_list;
@@ -1011,6 +1015,7 @@ impl Model for VideoProfile {}
 impl Model for VideoRendition {}
 impl Model for VideoCaption {}
 impl Model for ActivityEvent {}
+impl Model for RuntimeLog {}
 impl Model for AdditionalResource {}
 impl Model for AnalyticsAnnotation {}
 impl Model for AnalyticsMetric {}
@@ -1091,6 +1096,7 @@ impl Model for Oauth2OrganizationList {}
 impl Model for Oauth2ConsentList {}
 impl Model for Oauth2ConsentTokenList {}
 impl Model for ActivityEventList {}
+impl Model for RuntimeLogList {}
 impl Model for AnalyticsPropertyList {}
 impl Model for AnalyticsAnnotationList {}
 impl Model for BackupArchiveList {}

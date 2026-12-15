@@ -1,5 +1,11 @@
 # Change Log
 
+## 0.31.0
+
+* Added: `logs` service with `list` and `get` to read the runtime logs that functions, sites and dedicated databases write to stdout and stderr
+* Added: `RuntimeLog` and `RuntimeLogList` models
+* Note: 0.x minor releases are breaking to Cargo; this release only adds the `logs` service and its models
+
 ## 0.30.0
 
 * Breaking: Replaced `userId` with `tokenId` on `createSession` and `updateRecoveryOTP`. Token creation returned the existing account's ID, revealing whether an email or phone was registered; tokens are now redeemed by their own `$id`

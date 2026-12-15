@@ -28,6 +28,8 @@ pub mod graphql;
 pub use graphql::Graphql;
 pub mod locale;
 pub use locale::Locale;
+pub mod logs;
+pub use logs::Logs;
 pub mod messaging;
 pub use messaging::Messaging;
 pub mod migrations;
@@ -98,6 +100,7 @@ pub struct Services {
     functions: Functions,
     graphql: Graphql,
     locale: Locale,
+    logs: Logs,
     messaging: Messaging,
     migrations: Migrations,
     mongo: Mongo,
@@ -140,6 +143,7 @@ impl Services {
             functions: Functions::new(&client),
             graphql: Graphql::new(&client),
             locale: Locale::new(&client),
+            logs: Logs::new(&client),
             messaging: Messaging::new(&client),
             migrations: Migrations::new(&client),
             mongo: Mongo::new(&client),
@@ -226,6 +230,10 @@ impl Services {
     /// Get Locale service
     pub fn locale(&self) -> &Locale {
         &self.locale
+    }
+    /// Get Logs service
+    pub fn logs(&self) -> &Logs {
+        &self.logs
     }
     /// Get Messaging service
     pub fn messaging(&self) -> &Messaging {
