@@ -39,6 +39,18 @@ pub struct AnalyticsMetric {
     #[serde(rename = "users")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub users: Option<i64>,
+    /// Time of the earliest event with this row's value in the requested range, in
+    /// ISO 8601. Set on breakdown rows read from events; null otherwise, including
+    /// the entry and exit page breakdowns. With `dimensions[]=props` and
+    /// `propKey=appVersion`, this is when each app version was first seen.
+    #[serde(rename = "firstSeen")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub first_seen: Option<String>,
+    /// Time of the latest event with this row's value in the requested range, in
+    /// ISO 8601. Null wherever `firstSeen` is.
+    #[serde(rename = "lastSeen")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last_seen: Option<String>,
     /// Total sessions with activity in the requested range. Only the flat
     /// aggregate computes it; null on breakdown and time-series rows.
     #[serde(rename = "visits")]
@@ -75,6 +87,26 @@ pub struct AnalyticsMetric {
     #[serde(rename = "engagementTime")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub engagement_time: Option<f64>,
+    /// Goal ID on a `goal` breakdown row, whose `value` is the goal name; null
+    /// otherwise.
+    #[serde(rename = "goalId")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub goal_id: Option<String>,
+    /// Unique visitors who completed the goal passed as `goalId`. Null when no
+    /// goal was passed.
+    #[serde(rename = "conversions")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversions: Option<i64>,
+    /// Times the goal passed as `goalId` was completed. Null when no goal was
+    /// passed.
+    #[serde(rename = "conversionEvents")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversion_events: Option<i64>,
+    /// Converting visitors as a percentage of the row's visitors. Null when no
+    /// goal was passed.
+    #[serde(rename = "conversionRate")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub conversion_rate: Option<f64>,
 }
 
 fn default_visitors() -> i64 {
@@ -149,6 +181,28 @@ impl AnalyticsMetric {
         self.users.as_ref()
     }
 
+    /// Set first_seen
+    pub fn set_first_seen(mut self, first_seen: String) -> Self {
+        self.first_seen = Some(first_seen);
+        self
+    }
+
+    /// Get first_seen
+    pub fn first_seen(&self) -> Option<&String> {
+        self.first_seen.as_ref()
+    }
+
+    /// Set last_seen
+    pub fn set_last_seen(mut self, last_seen: String) -> Self {
+        self.last_seen = Some(last_seen);
+        self
+    }
+
+    /// Get last_seen
+    pub fn last_seen(&self) -> Option<&String> {
+        self.last_seen.as_ref()
+    }
+
     /// Set visits
     pub fn set_visits(mut self, visits: i64) -> Self {
         self.visits = Some(visits);
@@ -213,6 +267,50 @@ impl AnalyticsMetric {
     /// Get engagement_time
     pub fn engagement_time(&self) -> Option<&f64> {
         self.engagement_time.as_ref()
+    }
+
+    /// Set goal_id
+    pub fn set_goal_id(mut self, goal_id: String) -> Self {
+        self.goal_id = Some(goal_id);
+        self
+    }
+
+    /// Get goal_id
+    pub fn goal_id(&self) -> Option<&String> {
+        self.goal_id.as_ref()
+    }
+
+    /// Set conversions
+    pub fn set_conversions(mut self, conversions: i64) -> Self {
+        self.conversions = Some(conversions);
+        self
+    }
+
+    /// Get conversions
+    pub fn conversions(&self) -> Option<&i64> {
+        self.conversions.as_ref()
+    }
+
+    /// Set conversion_events
+    pub fn set_conversion_events(mut self, conversion_events: i64) -> Self {
+        self.conversion_events = Some(conversion_events);
+        self
+    }
+
+    /// Get conversion_events
+    pub fn conversion_events(&self) -> Option<&i64> {
+        self.conversion_events.as_ref()
+    }
+
+    /// Set conversion_rate
+    pub fn set_conversion_rate(mut self, conversion_rate: f64) -> Self {
+        self.conversion_rate = Some(conversion_rate);
+        self
+    }
+
+    /// Get conversion_rate
+    pub fn conversion_rate(&self) -> Option<&f64> {
+        self.conversion_rate.as_ref()
     }
 }
 

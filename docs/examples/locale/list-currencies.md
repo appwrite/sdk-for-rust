@@ -12,7 +12,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let locale = Locale::new(&client);
 
     let result = locale.list_currencies(
-        Some(false) // optional
+        Some(false), // optional
+        Some(vec![]) // optional
     ).await?;
 
     let _ = result;

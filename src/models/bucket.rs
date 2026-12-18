@@ -40,7 +40,8 @@ pub struct Bucket {
     #[serde(rename = "enabled")]
     #[serde(default = "default_enabled")]
     pub enabled: bool,
-    /// Maximum file size supported.
+    /// Maximum file size supported in bytes. A value of 0 uses the server or plan
+    /// limit.
     #[serde(rename = "maximumFileSize")]
     #[serde(default = "default_maximum_file_size")]
     pub maximum_file_size: i64,

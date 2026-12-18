@@ -56,6 +56,16 @@ impl Domains {
     /// Create a new domain. Before creating a domain, you need to ensure that your
     /// DNS provider is properly configured. After creating the domain, you can use
     /// the verification endpoint to check if the domain is ready to be used.
+    ///
+    /// If another organization already holds the domain, prove that you control
+    /// its DNS by adding the TXT record at `_appwrite.<domain>` the
+    /// `domain_claim_required` error names, then create the domain again: it moves
+    /// to your organization, and the other organization's domain and its DNS
+    /// records are deleted. Its value names your organization and the generation
+    /// of it the claim is for, so a record left behind by a deleted organization
+    /// claims nothing; remove the record once the domain has moved. A domain
+    /// registered through Appwrite by another organization cannot be claimed this
+    /// way.
     pub async fn create(
         &self,
         team_id: impl Into<String>,
@@ -621,6 +631,68 @@ impl Domains {
             .await
     }
 
+    /// Get whether the registrant's contact details are hidden in the public WHOIS
+    /// record of a domain registered with Appwrite.
+    pub async fn get_privacy(
+        &self,
+        domain_id: impl Into<String>,
+    ) -> crate::error::Result<crate::models::DomainPrivacy> {
+        let params = HashMap::new();
+        let mut api_headers = HashMap::new();
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let domain_id = domain_id.into();
+        if domain_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"domainId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/domains/{domainId}/privacy"
+            .to_string()
+            .replace("{domainId}", &Client::encode_path(&domain_id));
+
+        self.client
+            .call(Method::GET, &path, Some(api_headers), Some(params))
+            .await
+    }
+
+    /// Hide or show the registrant's contact details in the public WHOIS record of
+    /// a domain registered with Appwrite. New domains have privacy enabled
+    /// wherever their extension supports it.
+    pub async fn update_privacy(
+        &self,
+        domain_id: impl Into<String>,
+        enabled: bool,
+    ) -> crate::error::Result<crate::models::DomainPrivacy> {
+        let mut params = HashMap::new();
+        params.insert("enabled".to_string(), json!(enabled));
+        let mut api_headers = HashMap::new();
+        api_headers.insert("content-type".to_string(), "application/json".to_string());
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let domain_id = domain_id.into();
+        if domain_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"domainId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/domains/{domainId}/privacy"
+            .to_string()
+            .replace("{domainId}", &Client::encode_path(&domain_id));
+
+        self.client
+            .call(Method::PATCH, &path, Some(api_headers), Some(params))
+            .await
+    }
+
     /// List DNS records for a given domain. You can use this endpoint to list all
     /// the DNS records
     /// associated with your domain.
@@ -670,13 +742,15 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -714,13 +788,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -767,13 +843,15 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -811,13 +889,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -865,13 +945,15 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -912,13 +994,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -965,13 +1049,15 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1009,13 +1095,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1065,13 +1153,15 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1105,13 +1195,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1157,13 +1249,15 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1201,13 +1295,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1257,15 +1353,19 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
-        priority: i64,
+        ttl: Option<i64>,
+        priority: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
-        params.insert("priority".to_string(), json!(priority));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
+        if let Some(value) = priority {
+            params.insert("priority".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1300,15 +1400,19 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
-        priority: i64,
+        ttl: Option<i64>,
+        priority: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
-        params.insert("priority".to_string(), json!(priority));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
+        if let Some(value) = priority {
+            params.insert("priority".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1355,13 +1459,15 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1401,13 +1507,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1456,19 +1564,27 @@ impl Domains {
         domain_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
-        priority: i64,
-        weight: i64,
-        port: i64,
+        ttl: Option<i64>,
+        priority: Option<i64>,
+        weight: Option<i64>,
+        port: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
-        params.insert("priority".to_string(), json!(priority));
-        params.insert("weight".to_string(), json!(weight));
-        params.insert("port".to_string(), json!(port));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
+        if let Some(value) = priority {
+            params.insert("priority".to_string(), json!(value));
+        }
+        if let Some(value) = weight {
+            params.insert("weight".to_string(), json!(value));
+        }
+        if let Some(value) = port {
+            params.insert("port".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1495,20 +1611,9 @@ impl Domains {
             .await
     }
 
-    /// Update an existing SRV record for the given domain.
-    ///
-    /// Required parameters:
-    /// - domainId: Domain unique ID
-    /// - recordId: DNS record unique ID
-    /// - name: Record name (service name)
-    /// - value: Target hostname for this SRV record
-    /// - ttl: Time to live, in seconds
-    /// - priority: Record priority
-    /// - weight: Record weight
-    /// - port: Port number for the service
-    ///
-    /// Optional parameters:
-    /// - comment: A comment for this record
+    /// Update an existing SRV record for the given domain. Provide the service
+    /// name and target hostname. If omitted, TTL defaults to 3600 seconds.
+    /// Priority, weight and port each default to 0.
     #[allow(clippy::too_many_arguments)]
     pub async fn update_record_srv(
         &self,
@@ -1516,19 +1621,27 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
-        priority: i64,
-        weight: i64,
-        port: i64,
+        ttl: Option<i64>,
+        priority: Option<i64>,
+        weight: Option<i64>,
+        port: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
-        params.insert("priority".to_string(), json!(priority));
-        params.insert("weight".to_string(), json!(weight));
-        params.insert("port".to_string(), json!(port));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
+        if let Some(value) = priority {
+            params.insert("priority".to_string(), json!(value));
+        }
+        if let Some(value) = weight {
+            params.insert("weight".to_string(), json!(value));
+        }
+        if let Some(value) = port {
+            params.insert("port".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1573,8 +1686,8 @@ impl Domains {
         &self,
         domain_id: impl Into<String>,
         name: impl Into<String>,
-        ttl: i64,
         value: Option<&str>,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
@@ -1582,7 +1695,9 @@ impl Domains {
         if let Some(value) = value {
             params.insert("value".to_string(), json!(value));
         }
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1621,13 +1736,15 @@ impl Domains {
         record_id: impl Into<String>,
         name: impl Into<String>,
         value: impl Into<String>,
-        ttl: i64,
+        ttl: Option<i64>,
         comment: Option<&str>,
     ) -> crate::error::Result<crate::models::DnsRecord> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("value".to_string(), json!(value.into()));
-        params.insert("ttl".to_string(), json!(ttl));
+        if let Some(value) = ttl {
+            params.insert("ttl".to_string(), json!(value));
+        }
         if let Some(value) = comment {
             params.insert("comment".to_string(), json!(value));
         }
@@ -1751,6 +1868,39 @@ impl Domains {
 
         self.client
             .call(Method::DELETE, &path, Some(api_headers), Some(params))
+            .await
+    }
+
+    /// Send the registrant verification email of a domain again. The registrant
+    /// has to open the link in it
+    /// by the domain's `registrantVerificationDeadline`, or the domain can be
+    /// suspended. An email can be
+    /// sent once every 15 minutes.
+    pub async fn create_registrant_verification(
+        &self,
+        domain_id: impl Into<String>,
+    ) -> crate::error::Result<()> {
+        let params = HashMap::new();
+        let mut api_headers = HashMap::new();
+        api_headers.insert("content-type".to_string(), "application/json".to_string());
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let domain_id = domain_id.into();
+        if domain_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"domainId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/domains/{domainId}/registrant/verification"
+            .to_string()
+            .replace("{domainId}", &Client::encode_path(&domain_id));
+
+        self.client
+            .call(Method::POST, &path, Some(api_headers), Some(params))
             .await
     }
 

@@ -12,7 +12,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let sites = Sites::new(&client);
 
     let result = sites.list_frameworks(
-        Some(false) // optional
+        Some(false), // optional
+        Some(vec![]) // optional
     ).await?;
 
     let _ = result;

@@ -74,6 +74,11 @@ pub struct Deployment {
     #[serde(rename = "buildDuration")]
     #[serde(default = "default_build_duration")]
     pub build_duration: i64,
+    /// Date the build was submitted in ISO 8601 format. Build time counts from
+    /// here. Null while the deployment waits to be built.
+    #[serde(rename = "buildStartedAt")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub build_started_at: Option<String>,
     /// The name of the vcs provider repository
     #[serde(rename = "providerRepositoryName")]
     #[serde(default = "default_provider_repository_name")]
@@ -304,6 +309,17 @@ impl Deployment {
     /// Get build_duration
     pub fn build_duration(&self) -> &i64 {
         &self.build_duration
+    }
+
+    /// Set build_started_at
+    pub fn set_build_started_at(mut self, build_started_at: String) -> Self {
+        self.build_started_at = Some(build_started_at);
+        self
+    }
+
+    /// Get build_started_at
+    pub fn build_started_at(&self) -> Option<&String> {
+        self.build_started_at.as_ref()
     }
 
     /// Get provider_repository_name

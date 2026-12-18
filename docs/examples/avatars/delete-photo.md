@@ -11,7 +11,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let avatars = Avatars::new(&client);
 
-    avatars.delete_photo().await?;
+    avatars.delete_photo(
+        Some("<USER_ID>") // optional
+    ).await?;
 
     Ok(())
 }

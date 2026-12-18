@@ -15,7 +15,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "<DOMAIN_ID>",
         "",
         "",
-        1,
+        Some(1), // optional
         Some("<COMMENT>") // optional
     ).await?;
 

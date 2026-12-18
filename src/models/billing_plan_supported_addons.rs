@@ -18,6 +18,22 @@ pub struct BillingPlanSupportedAddons {
     #[serde(rename = "premiumGeoDBOrg")]
     #[serde(default = "default_premium_geo_db_org")]
     pub premium_geo_db_org: bool,
+    /// Whether the plan supports the Single sign-on addon (project-level)
+    #[serde(rename = "sso")]
+    #[serde(default = "default_sso")]
+    pub sso: bool,
+    /// Whether the plan supports the Single sign-on addon (organization-level)
+    #[serde(rename = "ssoOrg")]
+    #[serde(default = "default_sso_org")]
+    pub sso_org: bool,
+    /// Whether the plan supports the backup and recovery addon
+    #[serde(rename = "backup_recovery")]
+    #[serde(default = "default_backup_recovery")]
+    pub backup_recovery: bool,
+    /// Whether the plan supports the LDAP addon (project-level)
+    #[serde(rename = "ldap")]
+    #[serde(default = "default_ldap")]
+    pub ldap: bool,
 }
 
 fn default_baa() -> bool {
@@ -29,6 +45,22 @@ fn default_premium_geo_db() -> bool {
 }
 
 fn default_premium_geo_db_org() -> bool {
+    false
+}
+
+fn default_sso() -> bool {
+    false
+}
+
+fn default_sso_org() -> bool {
+    false
+}
+
+fn default_backup_recovery() -> bool {
+    false
+}
+
+fn default_ldap() -> bool {
     false
 }
 
@@ -47,6 +79,26 @@ impl BillingPlanSupportedAddons {
     pub fn premium_geo_db_org(&self) -> &bool {
         &self.premium_geo_db_org
     }
+
+    /// Get sso
+    pub fn sso(&self) -> &bool {
+        &self.sso
+    }
+
+    /// Get sso_org
+    pub fn sso_org(&self) -> &bool {
+        &self.sso_org
+    }
+
+    /// Get backup_recovery
+    pub fn backup_recovery(&self) -> &bool {
+        &self.backup_recovery
+    }
+
+    /// Get ldap
+    pub fn ldap(&self) -> &bool {
+        &self.ldap
+    }
 }
 
 #[cfg(test)]
@@ -59,6 +111,10 @@ mod tests {
         let _ = _model.baa();
         let _ = _model.premium_geo_db();
         let _ = _model.premium_geo_db_org();
+        let _ = _model.sso();
+        let _ = _model.sso_org();
+        let _ = _model.backup_recovery();
+        let _ = _model.ldap();
     }
 
     #[test]

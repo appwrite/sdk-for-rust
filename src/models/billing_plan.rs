@@ -46,6 +46,10 @@ pub struct BillingPlan {
     #[serde(rename = "screenshotsGenerated")]
     #[serde(default = "default_screenshots_generated")]
     pub screenshots_generated: i64,
+    /// Code review credits included per month
+    #[serde(rename = "reviewCredits")]
+    #[serde(default = "default_review_credits")]
+    pub review_credits: i64,
     /// Members
     #[serde(rename = "members")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -161,6 +165,10 @@ pub struct BillingPlan {
     #[serde(rename = "domains")]
     #[serde(default = "default_domains")]
     pub domains: i64,
+    /// Analytics properties per project. 0 means unlimited.
+    #[serde(rename = "analyticsProperties")]
+    #[serde(default = "default_analytics_properties")]
+    pub analytics_properties: i64,
     /// Activity log days
     #[serde(rename = "activityLogs")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -188,6 +196,47 @@ pub struct BillingPlan {
     #[serde(rename = "alertLimit")]
     #[serde(default = "default_alert_limit")]
     pub alert_limit: i64,
+    /// Maximum usage monitors per project. 0 means unlimited.
+    #[serde(rename = "monitors")]
+    #[serde(default = "default_monitors")]
+    pub monitors: i64,
+    /// Maximum synthetic checks (HTTP, DNS, TCP and SMTP monitors) per
+    /// organization. 0 means unlimited; checks past the included ones are billed
+    /// through the probes addon.
+    #[serde(rename = "probes")]
+    #[serde(default = "default_probes")]
+    pub probes: i64,
+    /// Does the plan allow synthetic checks (HTTP, DNS, TCP and SMTP monitors) or
+    /// only usage and budget monitors.
+    #[serde(rename = "monitorsAllowProbes")]
+    #[serde(default = "default_monitors_allow_probes")]
+    pub monitors_allow_probes: bool,
+    /// Seconds between usage monitor evaluations.
+    #[serde(rename = "alertInterval")]
+    #[serde(default = "default_alert_interval")]
+    pub alert_interval: i64,
+    /// Shortest seconds between two checks of a synthetic check. 0 means the plan
+    /// sets no minimum.
+    #[serde(rename = "probeInterval")]
+    #[serde(default = "default_probe_interval")]
+    pub probe_interval: i64,
+    /// Maximum escalations per organization. 0 means unlimited.
+    #[serde(rename = "escalations")]
+    #[serde(default = "default_escalations")]
+    pub escalations: i64,
+    /// Maximum steps per escalation. 0 means unlimited.
+    #[serde(rename = "escalationSteps")]
+    #[serde(default = "default_escalation_steps")]
+    pub escalation_steps: i64,
+    /// Most times an escalation's steps run again. Null when the plan does not cap
+    /// repeats.
+    #[serde(rename = "escalationRepeat")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub escalation_repeat: Option<i64>,
+    /// Days resolved alerts are kept. 0 means they are kept indefinitely.
+    #[serde(rename = "alertRetention")]
+    #[serde(default = "default_alert_retention")]
+    pub alert_retention: i64,
     /// Additional resources. Null when the plan does not support usage billing.
     #[serde(rename = "usage")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -252,6 +301,10 @@ pub struct BillingPlan {
     #[serde(rename = "supportsDedicatedDatabases")]
     #[serde(default = "default_supports_dedicated_databases")]
     pub supports_dedicated_databases: bool,
+    /// Does plan support the AI service.
+    #[serde(rename = "supportsAI")]
+    #[serde(default = "default_supports_ai")]
+    pub supports_ai: bool,
     /// Does plan support blocking disposable email addresses.
     #[serde(rename = "supportsDisposableEmailValidation")]
     #[serde(default = "default_supports_disposable_email_validation")]
@@ -370,6 +423,10 @@ fn default_screenshots_generated() -> i64 {
     0
 }
 
+fn default_review_credits() -> i64 {
+    0
+}
+
 fn default_webhooks() -> i64 {
     0
 }
@@ -466,6 +523,10 @@ fn default_domains() -> i64 {
     0
 }
 
+fn default_analytics_properties() -> i64 {
+    0
+}
+
 fn default_usage_logs() -> i64 {
     0
 }
@@ -476,6 +537,38 @@ fn default_project_inactivity_days() -> i64 {
 
 fn default_alert_limit() -> i64 {
     80
+}
+
+fn default_monitors() -> i64 {
+    0
+}
+
+fn default_probes() -> i64 {
+    0
+}
+
+fn default_monitors_allow_probes() -> bool {
+    true
+}
+
+fn default_alert_interval() -> i64 {
+    0
+}
+
+fn default_probe_interval() -> i64 {
+    0
+}
+
+fn default_escalations() -> i64 {
+    0
+}
+
+fn default_escalation_steps() -> i64 {
+    0
+}
+
+fn default_alert_retention() -> i64 {
+    0
 }
 
 fn default_budget_cap_enabled() -> bool {
@@ -527,6 +620,10 @@ fn default_supports_credits() -> bool {
 }
 
 fn default_supports_dedicated_databases() -> bool {
+    false
+}
+
+fn default_supports_ai() -> bool {
     false
 }
 
@@ -627,6 +724,11 @@ impl BillingPlan {
     /// Get screenshots_generated
     pub fn screenshots_generated(&self) -> &i64 {
         &self.screenshots_generated
+    }
+
+    /// Get review_credits
+    pub fn review_credits(&self) -> &i64 {
+        &self.review_credits
     }
 
     /// Set members
@@ -793,6 +895,11 @@ impl BillingPlan {
         &self.domains
     }
 
+    /// Get analytics_properties
+    pub fn analytics_properties(&self) -> &i64 {
+        &self.analytics_properties
+    }
+
     /// Set activity_logs
     pub fn set_activity_logs(mut self, activity_logs: i64) -> Self {
         self.activity_logs = Some(activity_logs);
@@ -842,6 +949,57 @@ impl BillingPlan {
     /// Get alert_limit
     pub fn alert_limit(&self) -> &i64 {
         &self.alert_limit
+    }
+
+    /// Get monitors
+    pub fn monitors(&self) -> &i64 {
+        &self.monitors
+    }
+
+    /// Get probes
+    pub fn probes(&self) -> &i64 {
+        &self.probes
+    }
+
+    /// Get monitors_allow_probes
+    pub fn monitors_allow_probes(&self) -> &bool {
+        &self.monitors_allow_probes
+    }
+
+    /// Get alert_interval
+    pub fn alert_interval(&self) -> &i64 {
+        &self.alert_interval
+    }
+
+    /// Get probe_interval
+    pub fn probe_interval(&self) -> &i64 {
+        &self.probe_interval
+    }
+
+    /// Get escalations
+    pub fn escalations(&self) -> &i64 {
+        &self.escalations
+    }
+
+    /// Get escalation_steps
+    pub fn escalation_steps(&self) -> &i64 {
+        &self.escalation_steps
+    }
+
+    /// Set escalation_repeat
+    pub fn set_escalation_repeat(mut self, escalation_repeat: i64) -> Self {
+        self.escalation_repeat = Some(escalation_repeat);
+        self
+    }
+
+    /// Get escalation_repeat
+    pub fn escalation_repeat(&self) -> Option<&i64> {
+        self.escalation_repeat.as_ref()
+    }
+
+    /// Get alert_retention
+    pub fn alert_retention(&self) -> &i64 {
+        &self.alert_retention
     }
 
     /// Set usage
@@ -934,6 +1092,11 @@ impl BillingPlan {
     /// Get supports_dedicated_databases
     pub fn supports_dedicated_databases(&self) -> &bool {
         &self.supports_dedicated_databases
+    }
+
+    /// Get supports_ai
+    pub fn supports_ai(&self) -> &bool {
+        &self.supports_ai
     }
 
     /// Get supports_disposable_email_validation
@@ -1084,6 +1247,7 @@ mod tests {
         let _ = _model.storage();
         let _ = _model.image_transformations();
         let _ = _model.screenshots_generated();
+        let _ = _model.review_credits();
         let _ = _model.webhooks();
         let _ = _model.waf_rules();
         let _ = _model.environments();
@@ -1108,9 +1272,18 @@ mod tests {
         let _ = _model.topics();
         let _ = _model.auth_phone();
         let _ = _model.domains();
+        let _ = _model.analytics_properties();
         let _ = _model.usage_logs();
         let _ = _model.project_inactivity_days();
         let _ = _model.alert_limit();
+        let _ = _model.monitors();
+        let _ = _model.probes();
+        let _ = _model.monitors_allow_probes();
+        let _ = _model.alert_interval();
+        let _ = _model.probe_interval();
+        let _ = _model.escalations();
+        let _ = _model.escalation_steps();
+        let _ = _model.alert_retention();
         let _ = _model.addons();
         let _ = _model.budget_cap_enabled();
         let _ = _model.custom_smtp();
@@ -1125,6 +1298,7 @@ mod tests {
         let _ = _model.supports_organization_roles();
         let _ = _model.supports_credits();
         let _ = _model.supports_dedicated_databases();
+        let _ = _model.supports_ai();
         let _ = _model.supports_disposable_email_validation();
         let _ = _model.supports_canonical_email_validation();
         let _ = _model.supports_free_email_validation();

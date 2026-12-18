@@ -46,6 +46,12 @@ pub struct Organization {
     #[serde(rename = "budgetCritical")]
     #[serde(default = "default_budget_critical")]
     pub budget_critical: Vec<i64>,
+    /// Whether code reviews keep running past the included review credits and bill
+    /// the extra. When false, reviews stop at the allowance and no extra credits
+    /// are billed.
+    #[serde(rename = "reviewCreditsOverage")]
+    #[serde(default = "default_review_credits_overage")]
+    pub review_credits_overage: bool,
     /// Organization's billing plan ID.
     #[serde(rename = "billingPlan")]
     #[serde(default = "default_billing_plan")]
@@ -149,6 +155,12 @@ pub struct Organization {
     #[serde(rename = "markedForDeletion")]
     #[serde(default = "default_marked_for_deletion")]
     pub marked_for_deletion: bool,
+    /// Whether members on the organization's verified domains must reach it
+    /// through single sign-on. Owners are exempt and can always sign in with any
+    /// method.
+    #[serde(rename = "ssoRequired")]
+    #[serde(default = "default_sso_required")]
+    pub sso_required: bool,
     /// Product with which the organization is associated (appwrite or imagine)
     #[serde(rename = "platform")]
     #[serde(default = "default_platform")]
@@ -191,6 +203,10 @@ fn default_budget_critical() -> Vec<i64> {
     serde_json::from_value(serde_json::json!([])).unwrap()
 }
 
+fn default_review_credits_overage() -> bool {
+    true
+}
+
 fn default_billing_plan() -> String {
     "tier-0".to_string()
 }
@@ -208,6 +224,10 @@ fn default_status() -> String {
 }
 
 fn default_marked_for_deletion() -> bool {
+    false
+}
+
+fn default_sso_required() -> bool {
     false
 }
 
@@ -274,6 +294,11 @@ impl Organization {
     /// Get budget_critical
     pub fn budget_critical(&self) -> &Vec<i64> {
         &self.budget_critical
+    }
+
+    /// Get review_credits_overage
+    pub fn review_credits_overage(&self) -> &bool {
+        &self.review_credits_overage
     }
 
     /// Get billing_plan
@@ -532,6 +557,11 @@ impl Organization {
         &self.marked_for_deletion
     }
 
+    /// Get sso_required
+    pub fn sso_required(&self) -> &bool {
+        &self.sso_required
+    }
+
     /// Get platform
     pub fn platform(&self) -> &String {
         &self.platform
@@ -559,12 +589,14 @@ mod tests {
         let _ = _model.budget_alerts();
         let _ = _model.budget_notify();
         let _ = _model.budget_critical();
+        let _ = _model.review_credits_overage();
         let _ = _model.billing_plan();
         let _ = _model.billing_plan_id();
         let _ = _model.billing_plan_details();
         let _ = _model.billing_email();
         let _ = _model.status();
         let _ = _model.marked_for_deletion();
+        let _ = _model.sso_required();
         let _ = _model.platform();
         let _ = _model.projects();
     }

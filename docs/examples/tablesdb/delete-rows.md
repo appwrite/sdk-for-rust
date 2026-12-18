@@ -1,6 +1,7 @@
 ```rust
 use appwrite::Client;
 use appwrite::services::TablesDB;
+use appwrite::query::Query;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -14,7 +15,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let result = tables_db.delete_rows(
         "<DATABASE_ID>",
         "<TABLE_ID>",
-        Some(vec!["{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<ROW_ID>\"]}".into()]), // optional
+        Some(vec![
+            Query::equal("$id", "<ROW_ID>").to_string(),
+        ]), // optional
         Some("<TRANSACTION_ID>") // optional
     ).await?;
 

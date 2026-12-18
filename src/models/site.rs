@@ -130,6 +130,20 @@ pub struct Site {
     #[serde(rename = "providerSilentMode")]
     #[serde(default = "default_provider_silent_mode")]
     pub provider_silent_mode: bool,
+    /// Whether a build summary is posted on pull requests. Commit statuses are
+    /// still reported when disabled.
+    #[serde(rename = "providerComments")]
+    #[serde(default = "default_provider_comments")]
+    pub provider_comments: bool,
+    /// Whether pushes that match the branch and path rules are deployed
+    /// automatically.
+    #[serde(rename = "providerDeployments")]
+    #[serde(default = "default_provider_deployments")]
+    pub provider_deployments: bool,
+    /// Whether the build status is reported on each commit.
+    #[serde(rename = "providerStatuses")]
+    #[serde(default = "default_provider_statuses")]
+    pub provider_statuses: bool,
     /// List of branch name patterns that trigger automatic deployments. Supports
     /// glob wildcards. Empty list deploys on all branches.
     #[serde(rename = "providerBranches")]
@@ -285,6 +299,18 @@ fn default_provider_root_directory() -> String {
 
 fn default_provider_silent_mode() -> bool {
     false
+}
+
+fn default_provider_comments() -> bool {
+    true
+}
+
+fn default_provider_deployments() -> bool {
+    true
+}
+
+fn default_provider_statuses() -> bool {
+    true
 }
 
 fn default_provider_branches() -> Vec<String> {
@@ -461,6 +487,21 @@ impl Site {
         &self.provider_silent_mode
     }
 
+    /// Get provider_comments
+    pub fn provider_comments(&self) -> &bool {
+        &self.provider_comments
+    }
+
+    /// Get provider_deployments
+    pub fn provider_deployments(&self) -> &bool {
+        &self.provider_deployments
+    }
+
+    /// Get provider_statuses
+    pub fn provider_statuses(&self) -> &bool {
+        &self.provider_statuses
+    }
+
     /// Get provider_branches
     pub fn provider_branches(&self) -> &Vec<String> {
         &self.provider_branches
@@ -543,6 +584,9 @@ mod tests {
         let _ = _model.provider_branch();
         let _ = _model.provider_root_directory();
         let _ = _model.provider_silent_mode();
+        let _ = _model.provider_comments();
+        let _ = _model.provider_deployments();
+        let _ = _model.provider_statuses();
         let _ = _model.provider_branches();
         let _ = _model.provider_paths();
         let _ = _model.build_specification();

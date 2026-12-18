@@ -17,12 +17,16 @@ pub enum ProjectOAuthProviderId {
     Authentik,
     #[serde(rename = "autodesk")]
     Autodesk,
+    #[serde(rename = "bird")]
+    Bird,
     #[serde(rename = "bitbucket")]
     Bitbucket,
     #[serde(rename = "bitly")]
     Bitly,
     #[serde(rename = "box")]
     Box,
+    #[serde(rename = "clerk")]
+    Clerk,
     #[serde(rename = "cloudflare")]
     Cloudflare,
     #[serde(rename = "dailymotion")]
@@ -101,6 +105,8 @@ pub enum ProjectOAuthProviderId {
     Strava,
     #[serde(rename = "stripe")]
     Stripe,
+    #[serde(rename = "supabase")]
+    Supabase,
     #[serde(rename = "tiktok")]
     Tiktok,
     #[serde(rename = "tradeshift")]
@@ -148,9 +154,11 @@ impl ProjectOAuthProviderId {
             ProjectOAuthProviderId::Auth0 => "auth0",
             ProjectOAuthProviderId::Authentik => "authentik",
             ProjectOAuthProviderId::Autodesk => "autodesk",
+            ProjectOAuthProviderId::Bird => "bird",
             ProjectOAuthProviderId::Bitbucket => "bitbucket",
             ProjectOAuthProviderId::Bitly => "bitly",
             ProjectOAuthProviderId::Box => "box",
+            ProjectOAuthProviderId::Clerk => "clerk",
             ProjectOAuthProviderId::Cloudflare => "cloudflare",
             ProjectOAuthProviderId::Dailymotion => "dailymotion",
             ProjectOAuthProviderId::Discord => "discord",
@@ -190,6 +198,7 @@ impl ProjectOAuthProviderId {
             ProjectOAuthProviderId::Spotify => "spotify",
             ProjectOAuthProviderId::Strava => "strava",
             ProjectOAuthProviderId::Stripe => "stripe",
+            ProjectOAuthProviderId::Supabase => "supabase",
             ProjectOAuthProviderId::Tiktok => "tiktok",
             ProjectOAuthProviderId::Tradeshift => "tradeshift",
             ProjectOAuthProviderId::TradeshiftBox => "tradeshiftBox",

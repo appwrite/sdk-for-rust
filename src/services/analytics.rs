@@ -437,7 +437,7 @@ impl Analytics {
         ip: Option<&str>,
         user_agent: Option<&str>,
         interactive: Option<bool>,
-    ) -> crate::error::Result<serde_json::Value> {
+    ) -> crate::error::Result<()> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
         params.insert("url".to_string(), json!(url.into()));
@@ -500,6 +500,252 @@ impl Analytics {
             .await
     }
 
+    /// List the goals of an analytics property.
+    pub async fn list_goals(
+        &self,
+        property_id: impl Into<String>,
+        queries: Option<Vec<String>>,
+        search: Option<&str>,
+        total: Option<bool>,
+    ) -> crate::error::Result<crate::models::AnalyticsGoalList> {
+        let mut params = HashMap::new();
+        if let Some(value) = queries {
+            params.insert(
+                "queries".to_string(),
+                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
+            );
+        }
+        if let Some(value) = search {
+            params.insert("search".to_string(), json!(value));
+        }
+        if let Some(value) = total {
+            params.insert("total".to_string(), json!(value));
+        }
+        let mut api_headers = HashMap::new();
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let property_id = property_id.into();
+        if property_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"propertyId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/analytics/properties/{propertyId}/goals"
+            .to_string()
+            .replace("{propertyId}", &Client::encode_path(&property_id));
+
+        self.client
+            .call(Method::GET, &path, Some(api_headers), Some(params))
+            .await
+    }
+
+    /// Create a goal on an analytics property. An `event` goal completes on a
+    /// custom event name; a `page` goal completes on a view of a matching path,
+    /// where `*` matches within one path segment and `**` across segments. Either
+    /// can be narrowed with `props.<key>` queries.
+    #[allow(clippy::too_many_arguments)]
+    pub async fn create_goal(
+        &self,
+        property_id: impl Into<String>,
+        goal_id: impl Into<String>,
+        name: impl Into<String>,
+        r#type: crate::enums::AnalyticsGoalType,
+        event_name: Option<&str>,
+        page_path: Option<&str>,
+        queries: Option<Vec<String>>,
+    ) -> crate::error::Result<crate::models::AnalyticsGoal> {
+        let mut params = HashMap::new();
+        params.insert("goalId".to_string(), json!(goal_id.into()));
+        params.insert("name".to_string(), json!(name.into()));
+        params.insert("type".to_string(), json!(r#type));
+        if let Some(value) = event_name {
+            params.insert("eventName".to_string(), json!(value));
+        }
+        if let Some(value) = page_path {
+            params.insert("pagePath".to_string(), json!(value));
+        }
+        if let Some(value) = queries {
+            params.insert(
+                "queries".to_string(),
+                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
+            );
+        }
+        let mut api_headers = HashMap::new();
+        api_headers.insert("content-type".to_string(), "application/json".to_string());
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let property_id = property_id.into();
+        if property_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"propertyId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/analytics/properties/{propertyId}/goals"
+            .to_string()
+            .replace("{propertyId}", &Client::encode_path(&property_id));
+
+        self.client
+            .call(Method::POST, &path, Some(api_headers), Some(params))
+            .await
+    }
+
+    /// Get an analytics goal by its unique ID.
+    pub async fn get_goal(
+        &self,
+        property_id: impl Into<String>,
+        goal_id: impl Into<String>,
+    ) -> crate::error::Result<crate::models::AnalyticsGoal> {
+        let params = HashMap::new();
+        let mut api_headers = HashMap::new();
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let property_id = property_id.into();
+        if property_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"propertyId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let goal_id = goal_id.into();
+        if goal_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"goalId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/analytics/properties/{propertyId}/goals/{goalId}"
+            .to_string()
+            .replace("{propertyId}", &Client::encode_path(&property_id))
+            .replace("{goalId}", &Client::encode_path(&goal_id));
+
+        self.client
+            .call(Method::GET, &path, Some(api_headers), Some(params))
+            .await
+    }
+
+    /// Update an analytics goal. Only the attributes you pass are changed; omitted
+    /// attributes keep their current value. Switching `type` also needs the
+    /// matching `eventName` or `pagePath`, and an empty value for the other.
+    #[allow(clippy::too_many_arguments)]
+    pub async fn update_goal(
+        &self,
+        property_id: impl Into<String>,
+        goal_id: impl Into<String>,
+        name: Option<&str>,
+        r#type: Option<crate::enums::AnalyticsGoalType>,
+        event_name: Option<&str>,
+        page_path: Option<&str>,
+        queries: Option<Vec<String>>,
+    ) -> crate::error::Result<crate::models::AnalyticsGoal> {
+        let mut params = HashMap::new();
+        if let Some(value) = name {
+            params.insert("name".to_string(), json!(value));
+        }
+        if let Some(value) = r#type {
+            params.insert("type".to_string(), json!(value));
+        }
+        if let Some(value) = event_name {
+            params.insert("eventName".to_string(), json!(value));
+        }
+        if let Some(value) = page_path {
+            params.insert("pagePath".to_string(), json!(value));
+        }
+        if let Some(value) = queries {
+            params.insert(
+                "queries".to_string(),
+                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
+            );
+        }
+        let mut api_headers = HashMap::new();
+        api_headers.insert("content-type".to_string(), "application/json".to_string());
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let property_id = property_id.into();
+        if property_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"propertyId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let goal_id = goal_id.into();
+        if goal_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"goalId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/analytics/properties/{propertyId}/goals/{goalId}"
+            .to_string()
+            .replace("{propertyId}", &Client::encode_path(&property_id))
+            .replace("{goalId}", &Client::encode_path(&goal_id));
+
+        self.client
+            .call(Method::PATCH, &path, Some(api_headers), Some(params))
+            .await
+    }
+
+    /// Delete an analytics goal. Its conversions are computed at read time, so no
+    /// event data is removed.
+    pub async fn delete_goal(
+        &self,
+        property_id: impl Into<String>,
+        goal_id: impl Into<String>,
+    ) -> crate::error::Result<()> {
+        let params = HashMap::new();
+        let mut api_headers = HashMap::new();
+        api_headers.insert("content-type".to_string(), "application/json".to_string());
+        api_headers.insert("accept".to_string(), "application/json".to_string());
+
+        let property_id = property_id.into();
+        if property_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"propertyId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let goal_id = goal_id.into();
+        if goal_id.is_empty() {
+            return Err(crate::error::AppwriteError::new(
+                0,
+                "Missing required parameter: \"goalId\"",
+                None,
+                String::new(),
+            ));
+        }
+
+        let path = "/analytics/properties/{propertyId}/goals/{goalId}"
+            .to_string()
+            .replace("{propertyId}", &Client::encode_path(&property_id))
+            .replace("{goalId}", &Client::encode_path(&goal_id));
+
+        self.client
+            .call(Method::DELETE, &path, Some(api_headers), Some(params))
+            .await
+    }
+
     /// Read analytics metrics (visitors, sessions, pageviews, events, bounceRate,
     /// …) for a property over a date range.
     ///
@@ -523,7 +769,23 @@ impl Analytics {
     /// Custom event props: `dimensions[]=props` ranks the prop keys seen in the
     /// window, and adding `propKey` ranks the values of that one key. `queries[]`
     /// filters on a prop's value with the `props.<key>` attribute, e.g.
-    /// `equal("props.plan", ["pro"])`.
+    /// `Query.equal("props.plan", ["pro"])`.
+    ///
+    /// Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first
+    /// and last event time for that value in the window. For a mobile app,
+    /// `dimensions[]=props` with `propKey=appVersion` lists its releases with when
+    /// each was first seen, and `Query.equal("props.appVersion", ["1.2.0",
+    /// "1.3.0"])` narrows a series or breakdown to those versions.
+    ///
+    /// **Totals include bots** (crawlers, AI agents, monitors). For human traffic
+    /// only, filter with `Query.equal("trafficType", ["human"])`; break down by
+    /// `trafficType`, `botCategory` or `botName` to analyse the bots.
+    ///
+    /// Goals: pass `goalId` to add `conversions`, `conversionEvents` and
+    /// `conversionRate` to every row; `visitors` stays the row's full population.
+    /// `dimensions[]=goal` returns one row per goal, with `value` the goal name,
+    /// `visitors` its converters and `events` its completions. `goalId` is not
+    /// available with the `entryPage` and `exitPage` breakdowns yet.
     ///
     /// Combining `dimensions[]` with `interval` is not supported yet. `queries[]`
     /// filters the underlying events using standard Utopia query syntax.
@@ -535,6 +797,7 @@ impl Analytics {
         interval: Option<crate::enums::AnalyticsInterval>,
         dimensions: Option<Vec<crate::enums::AnalyticsDimension>>,
         prop_key: Option<&str>,
+        goal_id: Option<&str>,
         date_range: Option<&str>,
         start_at: Option<&str>,
         end_at: Option<&str>,
@@ -556,6 +819,9 @@ impl Analytics {
         }
         if let Some(value) = prop_key {
             params.insert("propKey".to_string(), json!(value));
+        }
+        if let Some(value) = goal_id {
+            params.insert("goalId".to_string(), json!(value));
         }
         if let Some(value) = date_range {
             params.insert("dateRange".to_string(), json!(value));

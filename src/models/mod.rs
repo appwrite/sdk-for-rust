@@ -48,6 +48,8 @@ pub mod function_list;
 pub use function_list::FunctionList;
 pub mod framework_list;
 pub use framework_list::FrameworkList;
+pub mod function_framework_list;
+pub use function_framework_list::FunctionFrameworkList;
 pub mod runtime_list;
 pub use runtime_list::RuntimeList;
 pub mod deployment_list;
@@ -266,6 +268,8 @@ pub mod framework;
 pub use framework::Framework;
 pub mod framework_adapter;
 pub use framework_adapter::FrameworkAdapter;
+pub mod function_framework;
+pub use function_framework::FunctionFramework;
 pub mod deployment;
 pub use deployment::Deployment;
 pub mod execution;
@@ -356,6 +360,10 @@ pub mod o_auth2_vk;
 pub use o_auth2_vk::OAuth2VK;
 pub mod o_auth2_netlify;
 pub use o_auth2_netlify::OAuth2Netlify;
+pub mod o_auth2_clerk;
+pub use o_auth2_clerk::OAuth2Clerk;
+pub mod o_auth2_supabase;
+pub use o_auth2_supabase::OAuth2Supabase;
 pub mod o_auth2_railway;
 pub use o_auth2_railway::OAuth2Railway;
 pub mod o_auth2_reddit;
@@ -412,6 +420,8 @@ pub mod o_auth2_microsoft;
 pub use o_auth2_microsoft::OAuth2Microsoft;
 pub mod o_auth2_resend;
 pub use o_auth2_resend::OAuth2Resend;
+pub mod o_auth2_bird;
+pub use o_auth2_bird::OAuth2Bird;
 pub mod o_auth2_tik_tok;
 pub use o_auth2_tik_tok::OAuth2TikTok;
 pub mod o_auth2_kakao;
@@ -484,12 +494,18 @@ pub mod currency;
 pub use currency::Currency;
 pub mod phone;
 pub use phone::Phone;
+pub mod metric;
+pub use metric::Metric;
 pub mod headers;
 pub use headers::Headers;
 pub mod specification;
 pub use specification::Specification;
 pub mod proxy_rule;
 pub use proxy_rule::ProxyRule;
+pub mod proxy_rule_record;
+pub use proxy_rule_record::ProxyRuleRecord;
+pub mod proxy_rule_record_region;
+pub use proxy_rule_record_region::ProxyRuleRecordRegion;
 pub mod email_template;
 pub use email_template::EmailTemplate;
 pub mod mfa_challenge;
@@ -498,6 +514,10 @@ pub mod mfa_challenge_secret;
 pub use mfa_challenge_secret::MfaChallengeSecret;
 pub mod token_secret;
 pub use token_secret::TokenSecret;
+pub mod qr_token;
+pub use qr_token::QrToken;
+pub mod qr_token_approval;
+pub use qr_token_approval::QrTokenApproval;
 pub mod passkey;
 pub use passkey::Passkey;
 pub mod passkey_challenge;
@@ -542,10 +562,14 @@ pub mod video_caption;
 pub use video_caption::VideoCaption;
 pub mod activity_event;
 pub use activity_event::ActivityEvent;
+pub mod runtime_log;
+pub use runtime_log::RuntimeLog;
 pub mod additional_resource;
 pub use additional_resource::AdditionalResource;
 pub mod analytics_annotation;
 pub use analytics_annotation::AnalyticsAnnotation;
+pub mod analytics_goal;
+pub use analytics_goal::AnalyticsGoal;
 pub mod analytics_metric;
 pub use analytics_metric::AnalyticsMetric;
 pub mod analytics_metric_list;
@@ -560,6 +584,8 @@ pub mod dedicated_database_backup_list;
 pub use dedicated_database_backup_list::DedicatedDatabaseBackupList;
 pub mod dedicated_database_backup_storage;
 pub use dedicated_database_backup_storage::DedicatedDatabaseBackupStorage;
+pub mod billing_address;
+pub use billing_address::BillingAddress;
 pub mod billing_limits;
 pub use billing_limits::BillingLimits;
 pub mod billing_plan;
@@ -594,10 +620,20 @@ pub mod database_status;
 pub use database_status::DatabaseStatus;
 pub mod dns_record;
 pub use dns_record::DnsRecord;
+pub mod sso_domain;
+pub use sso_domain::SsoDomain;
+pub mod sso_domain_list;
+pub use sso_domain_list::SsoDomainList;
+pub mod sso_provider;
+pub use sso_provider::SsoProvider;
+pub mod sso_provider_list;
+pub use sso_provider_list::SsoProviderList;
 pub mod domain;
 pub use domain::Domain;
 pub mod domain_price;
 pub use domain_price::DomainPrice;
+pub mod domain_privacy;
+pub use domain_privacy::DomainPrivacy;
 pub mod domain_transfer_status;
 pub use domain_transfer_status::DomainTransferStatus;
 pub mod dedicated_database_extensions;
@@ -614,10 +650,14 @@ pub mod proxy_invalidation;
 pub use proxy_invalidation::ProxyInvalidation;
 pub mod organization;
 pub use organization::Organization;
+pub mod payment_method;
+pub use payment_method::PaymentMethod;
 pub mod dedicated_database_pitr_windows;
 pub use dedicated_database_pitr_windows::DedicatedDatabasePITRWindows;
 pub mod backup_policy;
 pub use backup_policy::BackupPolicy;
+pub mod policy_ai_data;
+pub use policy_ai_data::PolicyAiData;
 pub mod dedicated_database_pooler;
 pub use dedicated_database_pooler::DedicatedDatabasePooler;
 pub mod postgres_extension;
@@ -628,6 +668,18 @@ pub mod environment;
 pub use environment::Environment;
 pub mod environment_list;
 pub use environment_list::EnvironmentList;
+pub mod sandbox;
+pub use sandbox::Sandbox;
+pub mod sandbox_execution;
+pub use sandbox_execution::SandboxExecution;
+pub mod sandbox_file;
+pub use sandbox_file::SandboxFile;
+pub mod sandbox_process;
+pub use sandbox_process::SandboxProcess;
+pub mod sandbox_process_output;
+pub use sandbox_process_output::SandboxProcessOutput;
+pub mod sandbox_port;
+pub use sandbox_port::SandboxPort;
 pub mod backup_restoration;
 pub use backup_restoration::BackupRestoration;
 pub mod dedicated_database_restoration_list;
@@ -642,6 +694,8 @@ pub mod database_status_replica;
 pub use database_status_replica::DatabaseStatusReplica;
 pub mod database_status_volume;
 pub use database_status_volume::DatabaseStatusVolume;
+pub mod usage_app;
+pub use usage_app::UsageApp;
 pub mod usage_billing_plan;
 pub use usage_billing_plan::UsageBillingPlan;
 pub mod app;
@@ -702,16 +756,28 @@ pub mod oauth2_consent_token_list;
 pub use oauth2_consent_token_list::Oauth2ConsentTokenList;
 pub mod activity_event_list;
 pub use activity_event_list::ActivityEventList;
+pub mod runtime_log_list;
+pub use runtime_log_list::RuntimeLogList;
 pub mod analytics_property_list;
 pub use analytics_property_list::AnalyticsPropertyList;
 pub mod analytics_annotation_list;
 pub use analytics_annotation_list::AnalyticsAnnotationList;
+pub mod analytics_goal_list;
+pub use analytics_goal_list::AnalyticsGoalList;
 pub mod backup_archive_list;
 pub use backup_archive_list::BackupArchiveList;
 pub mod backup_policy_list;
 pub use backup_policy_list::BackupPolicyList;
 pub mod backup_restoration_list;
 pub use backup_restoration_list::BackupRestorationList;
+pub mod sandbox_list;
+pub use sandbox_list::SandboxList;
+pub mod sandbox_file_list;
+pub use sandbox_file_list::SandboxFileList;
+pub mod sandbox_process_list;
+pub use sandbox_process_list::SandboxProcessList;
+pub mod sandbox_port_list;
+pub use sandbox_port_list::SandboxPortList;
 pub mod database_migration_list;
 pub use database_migration_list::DatabaseMigrationList;
 pub mod dedicated_database_list;
@@ -764,6 +830,7 @@ impl Model for MembershipList {}
 impl Model for SiteList {}
 impl Model for FunctionList {}
 impl Model for FrameworkList {}
+impl Model for FunctionFrameworkList {}
 impl Model for RuntimeList {}
 impl Model for DeploymentList {}
 impl Model for ExecutionList {}
@@ -873,6 +940,7 @@ impl Model for Function {}
 impl Model for Runtime {}
 impl Model for Framework {}
 impl Model for FrameworkAdapter {}
+impl Model for FunctionFramework {}
 impl Model for Deployment {}
 impl Model for Execution {}
 impl Model for Project {}
@@ -918,6 +986,8 @@ impl Model for OAuth2Patreon {}
 impl Model for OAuth2Strava {}
 impl Model for OAuth2VK {}
 impl Model for OAuth2Netlify {}
+impl Model for OAuth2Clerk {}
+impl Model for OAuth2Supabase {}
 impl Model for OAuth2Railway {}
 impl Model for OAuth2Reddit {}
 impl Model for OAuth2Vercel {}
@@ -946,6 +1016,7 @@ impl Model for OAuth2Vipps {}
 impl Model for OAuth2Apple {}
 impl Model for OAuth2Microsoft {}
 impl Model for OAuth2Resend {}
+impl Model for OAuth2Bird {}
 impl Model for OAuth2TikTok {}
 impl Model for OAuth2Kakao {}
 impl Model for OAuth2Naver {}
@@ -982,13 +1053,18 @@ impl Model for Continent {}
 impl Model for Language {}
 impl Model for Currency {}
 impl Model for Phone {}
+impl Model for Metric {}
 impl Model for Headers {}
 impl Model for Specification {}
 impl Model for ProxyRule {}
+impl Model for ProxyRuleRecord {}
+impl Model for ProxyRuleRecordRegion {}
 impl Model for EmailTemplate {}
 impl Model for MfaChallenge {}
 impl Model for MfaChallengeSecret {}
 impl Model for TokenSecret {}
+impl Model for QrToken {}
+impl Model for QrTokenApproval {}
 impl Model for Passkey {}
 impl Model for PasskeyChallenge {}
 impl Model for PasskeyList {}
@@ -1011,8 +1087,10 @@ impl Model for VideoProfile {}
 impl Model for VideoRendition {}
 impl Model for VideoCaption {}
 impl Model for ActivityEvent {}
+impl Model for RuntimeLog {}
 impl Model for AdditionalResource {}
 impl Model for AnalyticsAnnotation {}
+impl Model for AnalyticsGoal {}
 impl Model for AnalyticsMetric {}
 impl Model for AnalyticsMetricList {}
 impl Model for AnalyticsProperty {}
@@ -1020,6 +1098,7 @@ impl Model for BackupArchive {}
 impl Model for DedicatedDatabaseBackup {}
 impl Model for DedicatedDatabaseBackupList {}
 impl Model for DedicatedDatabaseBackupStorage {}
+impl Model for BillingAddress {}
 impl Model for BillingLimits {}
 impl Model for BillingPlan {}
 impl Model for BillingPlanAddon {}
@@ -1037,8 +1116,13 @@ impl Model for DedicatedDatabaseExecutionColumn {}
 impl Model for DedicatedDatabaseRestoration {}
 impl Model for DatabaseStatus {}
 impl Model for DnsRecord {}
+impl Model for SsoDomain {}
+impl Model for SsoDomainList {}
+impl Model for SsoProvider {}
+impl Model for SsoProviderList {}
 impl Model for Domain {}
 impl Model for DomainPrice {}
+impl Model for DomainPrivacy {}
 impl Model for DomainTransferStatus {}
 impl Model for DedicatedDatabaseExtensions {}
 impl Model for DedicatedDatabaseMember {}
@@ -1047,13 +1131,21 @@ impl Model for DedicatedDatabaseOperationList {}
 impl Model for DedicatedDatabaseReplicas {}
 impl Model for ProxyInvalidation {}
 impl Model for Organization {}
+impl Model for PaymentMethod {}
 impl Model for DedicatedDatabasePITRWindows {}
 impl Model for BackupPolicy {}
+impl Model for PolicyAiData {}
 impl Model for DedicatedDatabasePooler {}
 impl Model for PostgresExtension {}
 impl Model for Program {}
 impl Model for Environment {}
 impl Model for EnvironmentList {}
+impl Model for Sandbox {}
+impl Model for SandboxExecution {}
+impl Model for SandboxFile {}
+impl Model for SandboxProcess {}
+impl Model for SandboxProcessOutput {}
+impl Model for SandboxPort {}
 impl Model for BackupRestoration {}
 impl Model for DedicatedDatabaseRestorationList {}
 impl Model for DedicatedDatabaseSpecification {}
@@ -1061,6 +1153,7 @@ impl Model for DedicatedDatabaseSpecificationList {}
 impl Model for DatabaseStatusConnections {}
 impl Model for DatabaseStatusReplica {}
 impl Model for DatabaseStatusVolume {}
+impl Model for UsageApp {}
 impl Model for UsageBillingPlan {}
 impl Model for App {}
 impl Model for AppSecret {}
@@ -1091,11 +1184,17 @@ impl Model for Oauth2OrganizationList {}
 impl Model for Oauth2ConsentList {}
 impl Model for Oauth2ConsentTokenList {}
 impl Model for ActivityEventList {}
+impl Model for RuntimeLogList {}
 impl Model for AnalyticsPropertyList {}
 impl Model for AnalyticsAnnotationList {}
+impl Model for AnalyticsGoalList {}
 impl Model for BackupArchiveList {}
 impl Model for BackupPolicyList {}
 impl Model for BackupRestorationList {}
+impl Model for SandboxList {}
+impl Model for SandboxFileList {}
+impl Model for SandboxProcessList {}
+impl Model for SandboxPortList {}
 impl Model for DatabaseMigrationList {}
 impl Model for DedicatedDatabaseList {}
 impl Model for DnsRecordsList {}

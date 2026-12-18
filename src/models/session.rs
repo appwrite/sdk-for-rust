@@ -131,6 +131,61 @@ pub struct Session {
     #[serde(rename = "mfaUpdatedAt")]
     #[serde(default = "default_mfa_updated_at")]
     pub mfa_updated_at: String,
+    /// City
+    #[serde(rename = "city")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub city: Option<String>,
+    /// Name of timezone
+    #[serde(rename = "timeZone")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_zone: Option<String>,
+    /// Postal code
+    #[serde(rename = "postalCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub postal_code: Option<String>,
+    /// Latitude
+    #[serde(rename = "latitude")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub latitude: Option<f64>,
+    /// Longitude
+    #[serde(rename = "longitude")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub longitude: Option<f64>,
+    /// Continent code in [ISO 3166-1
+    /// alpha-2](https://en.wikipedia.org/wiki/List_of_country_codes) two-character
+    /// format
+    #[serde(rename = "continentCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub continent_code: Option<String>,
+    /// Weather code associated with the session location
+    #[serde(rename = "weatherCode")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub weather_code: Option<String>,
+    /// Autonomous System Number (ASN) of the session IP
+    #[serde(rename = "autonomousSystemNumber")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub autonomous_system_number: Option<String>,
+    /// Organization that owns the ASN
+    #[serde(rename = "autonomousSystemOrganization")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub autonomous_system_organization: Option<String>,
+    /// Connection type of the session IP (e.g. cable, cellular, corporate)
+    #[serde(rename = "connectionType")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connection_type: Option<String>,
+    /// User type classification of the session IP (e.g. residential, business,
+    /// hosting)
+    #[serde(rename = "connectionUsageType")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connection_usage_type: Option<String>,
+    /// Registered organization of the session IP
+    #[serde(rename = "connectionOrganization")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub connection_organization: Option<String>,
+    /// Internet service provider of the session IP
+    #[serde(rename = "isp")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub isp: Option<String>,
 }
 
 fn default_id() -> String {
@@ -402,6 +457,152 @@ impl Session {
     /// Get mfa_updated_at
     pub fn mfa_updated_at(&self) -> &String {
         &self.mfa_updated_at
+    }
+
+    /// Set city
+    pub fn set_city(mut self, city: String) -> Self {
+        self.city = Some(city);
+        self
+    }
+
+    /// Get city
+    pub fn city(&self) -> Option<&String> {
+        self.city.as_ref()
+    }
+
+    /// Set time_zone
+    pub fn set_time_zone(mut self, time_zone: String) -> Self {
+        self.time_zone = Some(time_zone);
+        self
+    }
+
+    /// Get time_zone
+    pub fn time_zone(&self) -> Option<&String> {
+        self.time_zone.as_ref()
+    }
+
+    /// Set postal_code
+    pub fn set_postal_code(mut self, postal_code: String) -> Self {
+        self.postal_code = Some(postal_code);
+        self
+    }
+
+    /// Get postal_code
+    pub fn postal_code(&self) -> Option<&String> {
+        self.postal_code.as_ref()
+    }
+
+    /// Set latitude
+    pub fn set_latitude(mut self, latitude: f64) -> Self {
+        self.latitude = Some(latitude);
+        self
+    }
+
+    /// Get latitude
+    pub fn latitude(&self) -> Option<&f64> {
+        self.latitude.as_ref()
+    }
+
+    /// Set longitude
+    pub fn set_longitude(mut self, longitude: f64) -> Self {
+        self.longitude = Some(longitude);
+        self
+    }
+
+    /// Get longitude
+    pub fn longitude(&self) -> Option<&f64> {
+        self.longitude.as_ref()
+    }
+
+    /// Set continent_code
+    pub fn set_continent_code(mut self, continent_code: String) -> Self {
+        self.continent_code = Some(continent_code);
+        self
+    }
+
+    /// Get continent_code
+    pub fn continent_code(&self) -> Option<&String> {
+        self.continent_code.as_ref()
+    }
+
+    /// Set weather_code
+    pub fn set_weather_code(mut self, weather_code: String) -> Self {
+        self.weather_code = Some(weather_code);
+        self
+    }
+
+    /// Get weather_code
+    pub fn weather_code(&self) -> Option<&String> {
+        self.weather_code.as_ref()
+    }
+
+    /// Set autonomous_system_number
+    pub fn set_autonomous_system_number(mut self, autonomous_system_number: String) -> Self {
+        self.autonomous_system_number = Some(autonomous_system_number);
+        self
+    }
+
+    /// Get autonomous_system_number
+    pub fn autonomous_system_number(&self) -> Option<&String> {
+        self.autonomous_system_number.as_ref()
+    }
+
+    /// Set autonomous_system_organization
+    pub fn set_autonomous_system_organization(
+        mut self,
+        autonomous_system_organization: String,
+    ) -> Self {
+        self.autonomous_system_organization = Some(autonomous_system_organization);
+        self
+    }
+
+    /// Get autonomous_system_organization
+    pub fn autonomous_system_organization(&self) -> Option<&String> {
+        self.autonomous_system_organization.as_ref()
+    }
+
+    /// Set connection_type
+    pub fn set_connection_type(mut self, connection_type: String) -> Self {
+        self.connection_type = Some(connection_type);
+        self
+    }
+
+    /// Get connection_type
+    pub fn connection_type(&self) -> Option<&String> {
+        self.connection_type.as_ref()
+    }
+
+    /// Set connection_usage_type
+    pub fn set_connection_usage_type(mut self, connection_usage_type: String) -> Self {
+        self.connection_usage_type = Some(connection_usage_type);
+        self
+    }
+
+    /// Get connection_usage_type
+    pub fn connection_usage_type(&self) -> Option<&String> {
+        self.connection_usage_type.as_ref()
+    }
+
+    /// Set connection_organization
+    pub fn set_connection_organization(mut self, connection_organization: String) -> Self {
+        self.connection_organization = Some(connection_organization);
+        self
+    }
+
+    /// Get connection_organization
+    pub fn connection_organization(&self) -> Option<&String> {
+        self.connection_organization.as_ref()
+    }
+
+    /// Set isp
+    pub fn set_isp(mut self, isp: String) -> Self {
+        self.isp = Some(isp);
+        self
+    }
+
+    /// Get isp
+    pub fn isp(&self) -> Option<&String> {
+        self.isp.as_ref()
     }
 }
 

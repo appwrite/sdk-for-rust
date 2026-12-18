@@ -117,6 +117,11 @@ pub struct App {
     #[serde(rename = "installationRedirectUrl")]
     #[serde(default = "default_installation_redirect_url")]
     pub installation_redirect_url: String,
+    /// Number of teams that have installed this application plus users that have
+    /// authorized it.
+    #[serde(rename = "installs")]
+    #[serde(default = "default_installs")]
+    pub installs: i64,
     /// List of application secrets.
     #[serde(rename = "secrets")]
     #[serde(default = "default_secrets")]
@@ -221,6 +226,10 @@ fn default_installation_scopes() -> Vec<String> {
 
 fn default_installation_redirect_url() -> String {
     "".to_string()
+}
+
+fn default_installs() -> i64 {
+    0
 }
 
 fn default_secrets() -> Vec<crate::models::AppSecret> {
@@ -353,6 +362,11 @@ impl App {
         &self.installation_redirect_url
     }
 
+    /// Get installs
+    pub fn installs(&self) -> &i64 {
+        &self.installs
+    }
+
     /// Get secrets
     pub fn secrets(&self) -> &Vec<crate::models::AppSecret> {
         &self.secrets
@@ -391,6 +405,7 @@ mod tests {
         let _ = _model.user_id();
         let _ = _model.installation_scopes();
         let _ = _model.installation_redirect_url();
+        let _ = _model.installs();
         let _ = _model.secrets();
     }
 

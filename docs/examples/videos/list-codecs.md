@@ -11,7 +11,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let videos = Videos::new(&client);
 
-    let result = videos.list_codecs().await?;
+    let result = videos.list_codecs(
+        Some(vec![]), // optional
+        Some(false) // optional
+    ).await?;
 
     let _ = result;
 

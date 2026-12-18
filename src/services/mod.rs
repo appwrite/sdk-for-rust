@@ -28,6 +28,8 @@ pub mod graphql;
 pub use graphql::Graphql;
 pub mod locale;
 pub use locale::Locale;
+pub mod logs;
+pub use logs::Logs;
 pub mod messaging;
 pub use messaging::Messaging;
 pub mod migrations;
@@ -52,6 +54,8 @@ pub mod proxy;
 pub use proxy::Proxy;
 pub mod advisor;
 pub use advisor::Advisor;
+pub mod sandboxes;
+pub use sandboxes::Sandboxes;
 pub mod sites;
 pub use sites::Sites;
 pub mod storage;
@@ -98,6 +102,7 @@ pub struct Services {
     functions: Functions,
     graphql: Graphql,
     locale: Locale,
+    logs: Logs,
     messaging: Messaging,
     migrations: Migrations,
     mongo: Mongo,
@@ -110,6 +115,7 @@ pub struct Services {
     project: Project,
     proxy: Proxy,
     advisor: Advisor,
+    sandboxes: Sandboxes,
     sites: Sites,
     storage: Storage,
     tables_db: TablesDB,
@@ -140,6 +146,7 @@ impl Services {
             functions: Functions::new(&client),
             graphql: Graphql::new(&client),
             locale: Locale::new(&client),
+            logs: Logs::new(&client),
             messaging: Messaging::new(&client),
             migrations: Migrations::new(&client),
             mongo: Mongo::new(&client),
@@ -152,6 +159,7 @@ impl Services {
             project: Project::new(&client),
             proxy: Proxy::new(&client),
             advisor: Advisor::new(&client),
+            sandboxes: Sandboxes::new(&client),
             sites: Sites::new(&client),
             storage: Storage::new(&client),
             tables_db: TablesDB::new(&client),
@@ -227,6 +235,10 @@ impl Services {
     pub fn locale(&self) -> &Locale {
         &self.locale
     }
+    /// Get Logs service
+    pub fn logs(&self) -> &Logs {
+        &self.logs
+    }
     /// Get Messaging service
     pub fn messaging(&self) -> &Messaging {
         &self.messaging
@@ -274,6 +286,10 @@ impl Services {
     /// Get Advisor service
     pub fn advisor(&self) -> &Advisor {
         &self.advisor
+    }
+    /// Get Sandboxes service
+    pub fn sandboxes(&self) -> &Sandboxes {
+        &self.sandboxes
     }
     /// Get Sites service
     pub fn sites(&self) -> &Sites {

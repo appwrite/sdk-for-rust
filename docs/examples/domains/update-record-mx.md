@@ -16,8 +16,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "<RECORD_ID>",
         "",
         "<VALUE>",
-        1,
-        0,
+        Some(1), // optional
+        Some(0), // optional
         Some("<COMMENT>") // optional
     ).await?;
 

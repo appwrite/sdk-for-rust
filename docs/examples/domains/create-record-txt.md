@@ -14,8 +14,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let result = domains.create_record_txt(
         "<DOMAIN_ID>",
         "",
-        1,
         Some("<VALUE>"), // optional
+        Some(1), // optional
         Some("<COMMENT>") // optional
     ).await?;
 
