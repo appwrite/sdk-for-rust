@@ -44,7 +44,7 @@ pub struct ProxyRule {
     #[serde(rename = "deploymentId")]
     #[serde(default = "default_deployment_id")]
     pub deployment_id: String,
-    /// Type of deployment resource: function, site, dedicatedDatabase, or sandbox.
+    /// Type of deployment resource: function, site, or dedicatedDatabase.
     #[serde(rename = "deploymentResourceType")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub deployment_resource_type: Option<crate::enums::ProxyRuleDeploymentResourceType>,
@@ -85,15 +85,6 @@ pub struct ProxyRule {
     #[serde(rename = "certificateStatus")]
     #[serde(default = "default_certificate_status")]
     pub certificate_status: String,
-    /// DNS records the domain was last verified against, with what DNS returned
-    /// for each. The CAA record, when listed, is required. CNAME, A and AAAA
-    /// records are alternatives: the domain is verified when any one of them is. A
-    /// TXT ownership record is listed once another project tried to add the
-    /// domain: while it is required, the domain verifies only when the TXT record
-    /// also resolves to this project. Empty until the domain is first checked.
-    #[serde(rename = "records")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub records: Option<Vec<crate::models::ProxyRuleRecord>>,
     /// Ingress protocol for the rule.
     #[serde(rename = "protocol")]
     #[serde(default = "default_protocol")]
@@ -259,17 +250,6 @@ impl ProxyRule {
     /// Get certificate_status
     pub fn certificate_status(&self) -> &String {
         &self.certificate_status
-    }
-
-    /// Set records
-    pub fn set_records(mut self, records: Vec<crate::models::ProxyRuleRecord>) -> Self {
-        self.records = Some(records);
-        self
-    }
-
-    /// Get records
-    pub fn records(&self) -> Option<&Vec<crate::models::ProxyRuleRecord>> {
-        self.records.as_ref()
     }
 
     /// Get protocol

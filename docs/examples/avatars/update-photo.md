@@ -15,8 +15,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let file = InputFile::from_path("path/to/file.png", None).await?;
 
     let result = avatars.update_photo(
-        file,
-        Some("<USER_ID>") // optional
+        file
     ).await?;
 
     let _ = result;

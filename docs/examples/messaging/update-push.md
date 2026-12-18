@@ -31,8 +31,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(false), // optional
         Some(false), // optional
         Some(appwrite::enums::MessagePriority::Normal), // optional
-        Some("<CHANNEL_ID>"), // optional
-        Some(false) // optional
+        Some("<CHANNEL_ID>") // optional
     ).await?;
 
     let _ = result;

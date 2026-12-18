@@ -54,8 +54,6 @@ pub mod proxy;
 pub use proxy::Proxy;
 pub mod advisor;
 pub use advisor::Advisor;
-pub mod sandboxes;
-pub use sandboxes::Sandboxes;
 pub mod sites;
 pub use sites::Sites;
 pub mod storage;
@@ -115,7 +113,6 @@ pub struct Services {
     project: Project,
     proxy: Proxy,
     advisor: Advisor,
-    sandboxes: Sandboxes,
     sites: Sites,
     storage: Storage,
     tables_db: TablesDB,
@@ -159,7 +156,6 @@ impl Services {
             project: Project::new(&client),
             proxy: Proxy::new(&client),
             advisor: Advisor::new(&client),
-            sandboxes: Sandboxes::new(&client),
             sites: Sites::new(&client),
             storage: Storage::new(&client),
             tables_db: TablesDB::new(&client),
@@ -286,10 +282,6 @@ impl Services {
     /// Get Advisor service
     pub fn advisor(&self) -> &Advisor {
         &self.advisor
-    }
-    /// Get Sandboxes service
-    pub fn sandboxes(&self) -> &Sandboxes {
-        &self.sandboxes
     }
     /// Get Sites service
     pub fn sites(&self) -> &Sites {

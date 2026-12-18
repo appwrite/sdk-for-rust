@@ -1269,6 +1269,7 @@ impl Postgresql {
 
     /// Update the connection pooler configuration for a dedicated database.
     /// Configure pool mode, max connections, and pool sizes.
+    #[allow(clippy::too_many_arguments)]
     pub async fn update_pooler(
         &self,
         database_id: impl Into<String>,
@@ -1276,6 +1277,10 @@ impl Postgresql {
         max_connections: Option<i64>,
         default_pool_size: Option<i64>,
         read_write_splitting: Option<bool>,
+        pooler_cpu_request: Option<&str>,
+        pooler_cpu_limit: Option<&str>,
+        pooler_memory_request: Option<&str>,
+        pooler_memory_limit: Option<&str>,
     ) -> crate::error::Result<crate::models::DedicatedDatabasePooler> {
         let mut params = HashMap::new();
         if let Some(value) = mode {
@@ -1289,6 +1294,18 @@ impl Postgresql {
         }
         if let Some(value) = read_write_splitting {
             params.insert("readWriteSplitting".to_string(), json!(value));
+        }
+        if let Some(value) = pooler_cpu_request {
+            params.insert("poolerCpuRequest".to_string(), json!(value));
+        }
+        if let Some(value) = pooler_cpu_limit {
+            params.insert("poolerCpuLimit".to_string(), json!(value));
+        }
+        if let Some(value) = pooler_memory_request {
+            params.insert("poolerMemoryRequest".to_string(), json!(value));
+        }
+        if let Some(value) = pooler_memory_limit {
+            params.insert("poolerMemoryLimit".to_string(), json!(value));
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());

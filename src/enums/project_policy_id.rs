@@ -43,8 +43,6 @@ pub enum ProjectPolicyId {
     Passkey,
     #[serde(rename = "account-devices")]
     AccountDevices,
-    #[serde(rename = "ai-data")]
-    AiData,
 }
 
 impl ProjectPolicyId {
@@ -71,7 +69,6 @@ impl ProjectPolicyId {
             ProjectPolicyId::DenyRealtimeGuests => "deny-realtime-guests",
             ProjectPolicyId::Passkey => "passkey",
             ProjectPolicyId::AccountDevices => "account-devices",
-            ProjectPolicyId::AiData => "ai-data",
         }
     }
 }

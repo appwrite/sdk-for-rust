@@ -35,6 +35,30 @@ pub struct DedicatedDatabasePooler {
     #[serde(rename = "readWriteSplitting")]
     #[serde(default = "default_read_write_splitting")]
     pub read_write_splitting: bool,
+    /// Effective CPU request applied to the pooler sidecar container (Kubernetes
+    /// quantity). Returns the proportional default (5% of DB CPU, floor 100m)
+    /// unless overridden.
+    #[serde(rename = "poolerCpuRequest")]
+    #[serde(default = "default_pooler_cpu_request")]
+    pub pooler_cpu_request: String,
+    /// Effective CPU limit applied to the pooler sidecar container (Kubernetes
+    /// quantity). Returns the proportional default (10% of DB CPU, floor 200m)
+    /// unless overridden.
+    #[serde(rename = "poolerCpuLimit")]
+    #[serde(default = "default_pooler_cpu_limit")]
+    pub pooler_cpu_limit: String,
+    /// Effective memory request applied to the pooler sidecar container
+    /// (Kubernetes quantity). Returns the proportional default (7.5% of DB memory,
+    /// floor 64Mi) unless overridden.
+    #[serde(rename = "poolerMemoryRequest")]
+    #[serde(default = "default_pooler_memory_request")]
+    pub pooler_memory_request: String,
+    /// Effective memory limit applied to the pooler sidecar container (Kubernetes
+    /// quantity). Returns the proportional default (15% of DB memory, floor 128Mi)
+    /// unless overridden.
+    #[serde(rename = "poolerMemoryLimit")]
+    #[serde(default = "default_pooler_memory_limit")]
+    pub pooler_memory_limit: String,
 }
 
 fn default_enabled() -> bool {
@@ -59,6 +83,22 @@ fn default_port() -> i64 {
 
 fn default_read_write_splitting() -> bool {
     false
+}
+
+fn default_pooler_cpu_request() -> String {
+    "".to_string()
+}
+
+fn default_pooler_cpu_limit() -> String {
+    "".to_string()
+}
+
+fn default_pooler_memory_request() -> String {
+    "".to_string()
+}
+
+fn default_pooler_memory_limit() -> String {
+    "".to_string()
 }
 
 impl DedicatedDatabasePooler {
@@ -91,6 +131,26 @@ impl DedicatedDatabasePooler {
     pub fn read_write_splitting(&self) -> &bool {
         &self.read_write_splitting
     }
+
+    /// Get pooler_cpu_request
+    pub fn pooler_cpu_request(&self) -> &String {
+        &self.pooler_cpu_request
+    }
+
+    /// Get pooler_cpu_limit
+    pub fn pooler_cpu_limit(&self) -> &String {
+        &self.pooler_cpu_limit
+    }
+
+    /// Get pooler_memory_request
+    pub fn pooler_memory_request(&self) -> &String {
+        &self.pooler_memory_request
+    }
+
+    /// Get pooler_memory_limit
+    pub fn pooler_memory_limit(&self) -> &String {
+        &self.pooler_memory_limit
+    }
 }
 
 #[cfg(test)]
@@ -106,6 +166,10 @@ mod tests {
         let _ = _model.default_pool_size();
         let _ = _model.port();
         let _ = _model.read_write_splitting();
+        let _ = _model.pooler_cpu_request();
+        let _ = _model.pooler_cpu_limit();
+        let _ = _model.pooler_memory_request();
+        let _ = _model.pooler_memory_limit();
     }
 
     #[test]

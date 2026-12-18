@@ -23,9 +23,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(vec![]), // optional
         Some(1), // optional
         Some(900), // optional
-        Some("password"), // optional
-        Some(1), // optional
-        Some(60), // optional
         Some(serde_json::json!({})) // optional
     ).await?;
 

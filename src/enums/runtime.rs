@@ -69,12 +69,6 @@ pub enum Runtime {
     PythonMl312,
     #[serde(rename = "python-ml-3.13")]
     PythonMl313,
-    #[serde(rename = "deno-1.21")]
-    Deno121,
-    #[serde(rename = "deno-1.24")]
-    Deno124,
-    #[serde(rename = "deno-1.35")]
-    Deno135,
     #[serde(rename = "deno-1.40")]
     Deno140,
     #[serde(rename = "deno-1.46")]
@@ -125,8 +119,6 @@ pub enum Runtime {
     Dotnet80,
     #[serde(rename = "dotnet-10")]
     Dotnet10,
-    #[serde(rename = "dotnet-11")]
-    Dotnet11,
     #[serde(rename = "java-8.0")]
     Java80,
     #[serde(rename = "java-11.0")]
@@ -141,8 +133,6 @@ pub enum Runtime {
     Java22,
     #[serde(rename = "java-25")]
     Java25,
-    #[serde(rename = "java-27")]
-    Java27,
     #[serde(rename = "swift-5.5")]
     Swift55,
     #[serde(rename = "swift-5.8")]
@@ -163,8 +153,6 @@ pub enum Runtime {
     Kotlin20,
     #[serde(rename = "kotlin-2.3")]
     Kotlin23,
-    #[serde(rename = "kotlin-2.5")]
-    Kotlin25,
     #[serde(rename = "cpp-17")]
     Cpp17,
     #[serde(rename = "cpp-20")]
@@ -252,9 +240,6 @@ impl Runtime {
             Runtime::PythonMl311 => "python-ml-3.11",
             Runtime::PythonMl312 => "python-ml-3.12",
             Runtime::PythonMl313 => "python-ml-3.13",
-            Runtime::Deno121 => "deno-1.21",
-            Runtime::Deno124 => "deno-1.24",
-            Runtime::Deno135 => "deno-1.35",
             Runtime::Deno140 => "deno-1.40",
             Runtime::Deno146 => "deno-1.46",
             Runtime::Deno20 => "deno-2.0",
@@ -280,7 +265,6 @@ impl Runtime {
             Runtime::Dotnet70 => "dotnet-7.0",
             Runtime::Dotnet80 => "dotnet-8.0",
             Runtime::Dotnet10 => "dotnet-10",
-            Runtime::Dotnet11 => "dotnet-11",
             Runtime::Java80 => "java-8.0",
             Runtime::Java110 => "java-11.0",
             Runtime::Java170 => "java-17.0",
@@ -288,7 +272,6 @@ impl Runtime {
             Runtime::Java210 => "java-21.0",
             Runtime::Java22 => "java-22",
             Runtime::Java25 => "java-25",
-            Runtime::Java27 => "java-27",
             Runtime::Swift55 => "swift-5.5",
             Runtime::Swift58 => "swift-5.8",
             Runtime::Swift59 => "swift-5.9",
@@ -299,7 +282,6 @@ impl Runtime {
             Runtime::Kotlin19 => "kotlin-1.9",
             Runtime::Kotlin20 => "kotlin-2.0",
             Runtime::Kotlin23 => "kotlin-2.3",
-            Runtime::Kotlin25 => "kotlin-2.5",
             Runtime::Cpp17 => "cpp-17",
             Runtime::Cpp20 => "cpp-20",
             Runtime::Bun10 => "bun-1.0",

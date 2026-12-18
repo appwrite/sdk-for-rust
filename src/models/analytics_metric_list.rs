@@ -15,15 +15,6 @@ pub struct AnalyticsMetricList {
     #[serde(rename = "metrics")]
     #[serde(default = "default_metrics")]
     pub metrics: Vec<crate::models::AnalyticsMetric>,
-    /// Start of the window read, in ISO 8601. Later than requested when the range
-    /// reached past the plan's data retention.
-    #[serde(rename = "startAt")]
-    #[serde(default = "default_start_at")]
-    pub start_at: String,
-    /// End of the window read, in ISO 8601.
-    #[serde(rename = "endAt")]
-    #[serde(default = "default_end_at")]
-    pub end_at: String,
 }
 
 fn default_total() -> i64 {
@@ -32,14 +23,6 @@ fn default_total() -> i64 {
 
 fn default_metrics() -> Vec<crate::models::AnalyticsMetric> {
     serde_json::from_value(serde_json::json!([])).unwrap()
-}
-
-fn default_start_at() -> String {
-    "".to_string()
-}
-
-fn default_end_at() -> String {
-    "".to_string()
 }
 
 impl AnalyticsMetricList {
@@ -52,16 +35,6 @@ impl AnalyticsMetricList {
     pub fn metrics(&self) -> &Vec<crate::models::AnalyticsMetric> {
         &self.metrics
     }
-
-    /// Get start_at
-    pub fn start_at(&self) -> &String {
-        &self.start_at
-    }
-
-    /// Get end_at
-    pub fn end_at(&self) -> &String {
-        &self.end_at
-    }
 }
 
 #[cfg(test)]
@@ -73,8 +46,6 @@ mod tests {
         let _model = <AnalyticsMetricList as Default>::default();
         let _ = _model.total();
         let _ = _model.metrics();
-        let _ = _model.start_at();
-        let _ = _model.end_at();
     }
 
     #[test]

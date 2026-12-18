@@ -19,8 +19,6 @@ pub enum ProjectAuthMethodId {
     Phone,
     #[serde(rename = "passkey")]
     Passkey,
-    #[serde(rename = "qr")]
-    Qr,
     #[serde(rename = "ldap")]
     Ldap,
 }
@@ -37,7 +35,6 @@ impl ProjectAuthMethodId {
             ProjectAuthMethodId::Jwt => "jwt",
             ProjectAuthMethodId::Phone => "phone",
             ProjectAuthMethodId::Passkey => "passkey",
-            ProjectAuthMethodId::Qr => "qr",
             ProjectAuthMethodId::Ldap => "ldap",
         }
     }

@@ -297,22 +297,16 @@ impl Avatars {
             .await
     }
 
-    /// Update the profile photo of the currently authenticated user, or of the
-    /// user passed as `userId`. Setting another user's photo needs the
-    /// `users.write` scope, so only API keys and Console admins can pass `userId`.
-    /// The uploaded image takes priority over every other photo source, including
-    /// OAuth2 identity photos, Gravatar, and Libravatar. Updating an already
-    /// customized photo replaces it. The image must be at most 5MB and is sent in
-    /// a single request.
+    /// Update the profile photo of the currently authenticated user. The uploaded
+    /// image takes priority over every other photo source, including OAuth2
+    /// identity photos, Gravatar, and Libravatar. Updating an already customized
+    /// photo replaces it. The image must be at most 5MB and is sent in a single
+    /// request.
     pub async fn update_photo(
         &self,
         file: InputFile,
-        user_id: Option<&str>,
     ) -> crate::error::Result<crate::models::Account> {
-        let mut params = HashMap::new();
-        if let Some(value) = user_id {
-            params.insert("userId".to_string(), json!(value));
-        }
+        let params = HashMap::new();
         let mut api_headers = HashMap::new();
         api_headers.insert(
             "content-type".to_string(),
@@ -327,17 +321,13 @@ impl Avatars {
             .await
     }
 
-    /// Delete the profile photo of the currently authenticated user, or of the
-    /// user passed as `userId`, and store the built-in static placeholder in its
-    /// place. The placeholder is the user's photo from then on, so it takes
-    /// priority over every other photo source — OAuth2 identity photos,
-    /// Gravatar, Libravatar, and initials — until a new photo is uploaded with
-    /// avatars.updatePhoto.
-    pub async fn delete_photo(&self, user_id: Option<&str>) -> crate::error::Result<()> {
-        let mut params = HashMap::new();
-        if let Some(value) = user_id {
-            params.insert("userId".to_string(), json!(value));
-        }
+    /// Delete the profile photo of the currently authenticated user and store the
+    /// built-in static placeholder in its place. The placeholder is the user's
+    /// photo from then on, so it takes priority over every other photo source —
+    /// OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new
+    /// photo is uploaded with avatars.updatePhoto.
+    pub async fn delete_photo(&self) -> crate::error::Result<()> {
+        let params = HashMap::new();
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -482,115 +472,6 @@ impl Avatars {
 
         self.client
             .call_bytes(Method::GET, &path, Some(api_headers), Some(params))
-            .await
-    }
-
-    /// Returns the photo of a team: the uploaded photo (see
-    /// avatars.updateTeamPhoto), else the initials of the team name, else a
-    /// built-in static placeholder.
-    pub async fn get_team_photo(
-        &self,
-        team_id: impl Into<String>,
-        width: Option<i64>,
-        height: Option<i64>,
-        quality: Option<i64>,
-        output: Option<&str>,
-    ) -> crate::error::Result<Vec<u8>> {
-        let mut params = HashMap::new();
-        if let Some(value) = width {
-            params.insert("width".to_string(), json!(value));
-        }
-        if let Some(value) = height {
-            params.insert("height".to_string(), json!(value));
-        }
-        if let Some(value) = quality {
-            params.insert("quality".to_string(), json!(value));
-        }
-        if let Some(value) = output {
-            params.insert("output".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("accept".to_string(), "image/*".to_string());
-
-        let team_id = team_id.into();
-        if team_id.is_empty() {
-            return Err(crate::error::AppwriteError::new(
-                0,
-                "Missing required parameter: \"teamId\"",
-                None,
-                String::new(),
-            ));
-        }
-
-        let path = "/avatars/teams/{teamId}/photo"
-            .to_string()
-            .replace("{teamId}", &Client::encode_path(&team_id));
-
-        self.client
-            .call_bytes(Method::GET, &path, Some(api_headers), Some(params))
-            .await
-    }
-
-    /// Update the photo of a team. Updating an already customized photo replaces
-    /// it. The image must be at most 5MB and is sent in a single request.
-    pub async fn update_team_photo(
-        &self,
-        team_id: impl Into<String>,
-        file: InputFile,
-    ) -> crate::error::Result<crate::models::Team> {
-        let params = HashMap::new();
-        let mut api_headers = HashMap::new();
-        api_headers.insert(
-            "content-type".to_string(),
-            "multipart/form-data".to_string(),
-        );
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let team_id = team_id.into();
-        if team_id.is_empty() {
-            return Err(crate::error::AppwriteError::new(
-                0,
-                "Missing required parameter: \"teamId\"",
-                None,
-                String::new(),
-            ));
-        }
-
-        let path = "/avatars/teams/{teamId}/photo"
-            .to_string()
-            .replace("{teamId}", &Client::encode_path(&team_id));
-
-        self.client
-            .single_upload(Method::PUT, &path, Some(api_headers), params, "file", file)
-            .await
-    }
-
-    /// Delete the photo of a team and store the built-in static placeholder in its
-    /// place. The placeholder is the team's photo from then on, so it takes
-    /// priority over the initials of the team name until a new photo is uploaded
-    /// with avatars.updateTeamPhoto.
-    pub async fn delete_team_photo(&self, team_id: impl Into<String>) -> crate::error::Result<()> {
-        let params = HashMap::new();
-        let mut api_headers = HashMap::new();
-        api_headers.insert("content-type".to_string(), "application/json".to_string());
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let team_id = team_id.into();
-        if team_id.is_empty() {
-            return Err(crate::error::AppwriteError::new(
-                0,
-                "Missing required parameter: \"teamId\"",
-                None,
-                String::new(),
-            ));
-        }
-
-        let path = "/avatars/teams/{teamId}/photo"
-            .to_string()
-            .replace("{teamId}", &Client::encode_path(&team_id));
-
-        self.client
-            .call(Method::DELETE, &path, Some(api_headers), Some(params))
             .await
     }
 }

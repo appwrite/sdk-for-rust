@@ -30,10 +30,6 @@ pub struct BillingLimits {
     #[serde(rename = "imageTransformations")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub image_transformations: Option<i64>,
-    /// Code review credits limit
-    #[serde(rename = "reviewCredits")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub review_credits: Option<i64>,
     /// Auth phone limit
     #[serde(rename = "authPhone")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -109,17 +105,6 @@ impl BillingLimits {
     /// Get image_transformations
     pub fn image_transformations(&self) -> Option<&i64> {
         self.image_transformations.as_ref()
-    }
-
-    /// Set review_credits
-    pub fn set_review_credits(mut self, review_credits: i64) -> Self {
-        self.review_credits = Some(review_credits);
-        self
-    }
-
-    /// Get review_credits
-    pub fn review_credits(&self) -> Option<&i64> {
-        self.review_credits.as_ref()
     }
 
     /// Set auth_phone

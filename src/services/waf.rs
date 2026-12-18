@@ -180,14 +180,7 @@ impl Waf {
     /// Create a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to
     /// tune the client-side proof-of-work cost, and `ttl` to control how long, in
     /// seconds, a visitor stays cleared after passing the challenge before being
-    /// challenged again. Set `challengeType` to `password` and pass `password` (8
-    /// to 256 characters) to ask visitors for a password instead. On a password
-    /// challenge, `attempts` (1 to 100) sets how many wrong passwords one visitor
-    /// (per IP) may try before waiting, and `attemptsInterval` (60 to 86400) sets
-    /// the window, in seconds, those attempts are counted over. They default to 10
-    /// attempts per 300 seconds. Password challenges apply to sites and functions
-    /// only, not the API. Only a hash of the password is stored, and responses
-    /// never include it. Conditions can match request attributes including `ip`
+    /// challenged again. Conditions can match request attributes including `ip`
     /// (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`,
     /// `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`,
     /// `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`,
@@ -207,9 +200,6 @@ impl Waf {
         conditions: Option<Vec<String>>,
         difficulty: Option<i64>,
         ttl: Option<i64>,
-        password: Option<&str>,
-        attempts: Option<i64>,
-        attempts_interval: Option<i64>,
         schedule: Option<serde_json::Value>,
     ) -> crate::error::Result<crate::models::WafRuleChallenge> {
         let mut params = HashMap::new();
@@ -243,15 +233,6 @@ impl Waf {
         if let Some(value) = ttl {
             params.insert("ttl".to_string(), json!(value));
         }
-        if let Some(value) = password {
-            params.insert("password".to_string(), json!(value));
-        }
-        if let Some(value) = attempts {
-            params.insert("attempts".to_string(), json!(value));
-        }
-        if let Some(value) = attempts_interval {
-            params.insert("attemptsInterval".to_string(), json!(value));
-        }
         if let Some(value) = schedule {
             params.insert("schedule".to_string(), json!(value));
         }
@@ -269,21 +250,12 @@ impl Waf {
     /// Update a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to
     /// tune the client-side proof-of-work cost, and `ttl` to control how long, in
     /// seconds, a visitor stays cleared after passing the challenge before being
-    /// challenged again. Set `challengeType` to `password` and pass `password` (8
-    /// to 256 characters) to ask visitors for a password instead. On a password
-    /// challenge, leave `password` out to keep the current one or send a new one
-    /// to replace it. `attempts` (1 to 100) sets how many wrong passwords one
-    /// visitor (per IP) may try before waiting, and `attemptsInterval` (60 to
-    /// 86400) sets the window, in seconds, those attempts are counted over. Leave
-    /// them out to keep the current values; a rule switched to `password` without
-    /// them gets 10 attempts per 300 seconds. Password challenges apply to sites
-    /// and functions only, not the API. Only a hash of the password is stored, and
-    /// responses never include it. Conditions can match request attributes
-    /// including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`,
-    /// `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`,
-    /// `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`,
-    /// `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and
-    /// `state` require the premium Geo DB addon.
+    /// challenged again. Conditions can match request attributes including `ip`
+    /// (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`,
+    /// `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`,
+    /// `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`,
+    /// `browser`, and `browserVersion`. Conditions on `city` and `state` require
+    /// the premium Geo DB addon.
     #[allow(clippy::too_many_arguments)]
     pub async fn update_challenge_rule(
         &self,
@@ -298,9 +270,6 @@ impl Waf {
         conditions: Option<Vec<String>>,
         difficulty: Option<i64>,
         ttl: Option<i64>,
-        password: Option<&str>,
-        attempts: Option<i64>,
-        attempts_interval: Option<i64>,
         schedule: Option<serde_json::Value>,
     ) -> crate::error::Result<crate::models::WafRuleChallenge> {
         let mut params = HashMap::new();
@@ -336,15 +305,6 @@ impl Waf {
         }
         if let Some(value) = ttl {
             params.insert("ttl".to_string(), json!(value));
-        }
-        if let Some(value) = password {
-            params.insert("password".to_string(), json!(value));
-        }
-        if let Some(value) = attempts {
-            params.insert("attempts".to_string(), json!(value));
-        }
-        if let Some(value) = attempts_interval {
-            params.insert("attemptsInterval".to_string(), json!(value));
         }
         if let Some(value) = schedule {
             params.insert("schedule".to_string(), json!(value));

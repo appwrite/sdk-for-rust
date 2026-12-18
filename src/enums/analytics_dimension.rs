@@ -55,8 +55,6 @@ pub enum AnalyticsDimension {
     EventName,
     #[serde(rename = "props")]
     Props,
-    #[serde(rename = "goal")]
-    Goal,
 }
 
 impl AnalyticsDimension {
@@ -89,7 +87,6 @@ impl AnalyticsDimension {
             AnalyticsDimension::UserId => "userId",
             AnalyticsDimension::EventName => "eventName",
             AnalyticsDimension::Props => "props",
-            AnalyticsDimension::Goal => "goal",
         }
     }
 }

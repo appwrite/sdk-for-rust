@@ -12,8 +12,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let functions = Functions::new(&client);
 
     let result = functions.list_runtimes(
-        Some(false), // optional
-        Some(vec![]) // optional
+        Some(false) // optional
     ).await?;
 
     let _ = result;

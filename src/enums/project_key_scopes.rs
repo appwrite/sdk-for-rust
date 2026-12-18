@@ -271,26 +271,6 @@ pub enum ProjectKeyScopes {
     Oauth2Write,
     #[serde(rename = "oauth2.introspect")]
     Oauth2Introspect,
-    #[serde(rename = "ai.generations.read")]
-    AiGenerationsRead,
-    #[serde(rename = "ai.generations.write")]
-    AiGenerationsWrite,
-    #[serde(rename = "ai.guardrails.read")]
-    AiGuardrailsRead,
-    #[serde(rename = "ai.guardrails.write")]
-    AiGuardrailsWrite,
-    #[serde(rename = "ai.providers.read")]
-    AiProvidersRead,
-    #[serde(rename = "ai.providers.write")]
-    AiProvidersWrite,
-    #[serde(rename = "gateway.providers.read")]
-    GatewayProvidersRead,
-    #[serde(rename = "gateway.providers.write")]
-    GatewayProvidersWrite,
-    #[serde(rename = "sandboxes.read")]
-    SandboxesRead,
-    #[serde(rename = "sandboxes.write")]
-    SandboxesWrite,
     #[serde(rename = "analytics.read")]
     AnalyticsRead,
     #[serde(rename = "analytics.write")]
@@ -435,16 +415,6 @@ impl ProjectKeyScopes {
             ProjectKeyScopes::Oauth2Read => "oauth2.read",
             ProjectKeyScopes::Oauth2Write => "oauth2.write",
             ProjectKeyScopes::Oauth2Introspect => "oauth2.introspect",
-            ProjectKeyScopes::AiGenerationsRead => "ai.generations.read",
-            ProjectKeyScopes::AiGenerationsWrite => "ai.generations.write",
-            ProjectKeyScopes::AiGuardrailsRead => "ai.guardrails.read",
-            ProjectKeyScopes::AiGuardrailsWrite => "ai.guardrails.write",
-            ProjectKeyScopes::AiProvidersRead => "ai.providers.read",
-            ProjectKeyScopes::AiProvidersWrite => "ai.providers.write",
-            ProjectKeyScopes::GatewayProvidersRead => "gateway.providers.read",
-            ProjectKeyScopes::GatewayProvidersWrite => "gateway.providers.write",
-            ProjectKeyScopes::SandboxesRead => "sandboxes.read",
-            ProjectKeyScopes::SandboxesWrite => "sandboxes.write",
             ProjectKeyScopes::AnalyticsRead => "analytics.read",
             ProjectKeyScopes::AnalyticsWrite => "analytics.write",
         }

@@ -107,14 +107,6 @@ pub struct Account {
     #[serde(rename = "impersonatorUserId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub impersonator_user_id: Option<String>,
-    /// Default Payment method
-    #[serde(rename = "paymentMethod")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub payment_method: Option<String>,
-    /// Payment methods
-    #[serde(rename = "paymentMethods")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub payment_methods: Option<Vec<crate::models::PaymentMethod>>,
 }
 
 fn default_id() -> String {
@@ -344,31 +336,6 @@ impl Account {
     /// Get impersonator_user_id
     pub fn impersonator_user_id(&self) -> Option<&String> {
         self.impersonator_user_id.as_ref()
-    }
-
-    /// Set payment_method
-    pub fn set_payment_method(mut self, payment_method: String) -> Self {
-        self.payment_method = Some(payment_method);
-        self
-    }
-
-    /// Get payment_method
-    pub fn payment_method(&self) -> Option<&String> {
-        self.payment_method.as_ref()
-    }
-
-    /// Set payment_methods
-    pub fn set_payment_methods(
-        mut self,
-        payment_methods: Vec<crate::models::PaymentMethod>,
-    ) -> Self {
-        self.payment_methods = Some(payment_methods);
-        self
-    }
-
-    /// Get payment_methods
-    pub fn payment_methods(&self) -> Option<&Vec<crate::models::PaymentMethod>> {
-        self.payment_methods.as_ref()
     }
 }
 

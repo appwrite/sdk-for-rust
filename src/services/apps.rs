@@ -925,40 +925,6 @@ impl Apps {
             .call(Method::DELETE, &path, Some(api_headers), Some(params))
             .await
     }
-
-    /// Get the installation and authorized-user history of an application you
-    /// manage. Totals are the latest counts; each period carries the count at its
-    /// end, and a period with no new sample repeats the one before it.
-    pub async fn get_usage(
-        &self,
-        app_id: impl Into<String>,
-        range: Option<crate::enums::UsageRange>,
-    ) -> crate::error::Result<crate::models::UsageApp> {
-        let mut params = HashMap::new();
-        if let Some(value) = range {
-            params.insert("range".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let app_id = app_id.into();
-        if app_id.is_empty() {
-            return Err(crate::error::AppwriteError::new(
-                0,
-                "Missing required parameter: \"appId\"",
-                None,
-                String::new(),
-            ));
-        }
-
-        let path = "/apps/{appId}/usage"
-            .to_string()
-            .replace("{appId}", &Client::encode_path(&app_id));
-
-        self.client
-            .call(Method::GET, &path, Some(api_headers), Some(params))
-            .await
-    }
 }
 
 impl crate::services::Service for Apps {

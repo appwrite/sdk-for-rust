@@ -47,17 +47,10 @@ impl Locale {
     pub async fn list_codes(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::LocaleCodeList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -74,17 +67,10 @@ impl Locale {
     pub async fn list_continents(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::ContinentList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -101,17 +87,10 @@ impl Locale {
     pub async fn list_countries(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::CountryList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -128,17 +107,10 @@ impl Locale {
     pub async fn list_countries_eu(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::CountryList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -155,17 +127,10 @@ impl Locale {
     pub async fn list_countries_phones(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::PhoneList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -183,17 +148,10 @@ impl Locale {
     pub async fn list_currencies(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::CurrencyList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -210,17 +168,10 @@ impl Locale {
     pub async fn list_languages(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::LanguageList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());

@@ -1002,34 +1002,6 @@ impl Project {
             .await
     }
 
-    /// Update the project OAuth2 Bird configuration.
-    pub async fn update_o_auth2_bird(
-        &self,
-        client_id: Option<&str>,
-        client_secret: Option<&str>,
-        enabled: Option<bool>,
-    ) -> crate::error::Result<crate::models::OAuth2Bird> {
-        let mut params = HashMap::new();
-        if let Some(value) = client_id {
-            params.insert("clientId".to_string(), json!(value));
-        }
-        if let Some(value) = client_secret {
-            params.insert("clientSecret".to_string(), json!(value));
-        }
-        if let Some(value) = enabled {
-            params.insert("enabled".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("content-type".to_string(), "application/json".to_string());
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let path = "/project/oauth2/bird".to_string();
-
-        self.client
-            .call(Method::PATCH, &path, Some(api_headers), Some(params))
-            .await
-    }
-
     /// Update the project OAuth2 Bitbucket configuration.
     pub async fn update_o_auth2_bitbucket(
         &self,
@@ -1108,38 +1080,6 @@ impl Project {
         api_headers.insert("accept".to_string(), "application/json".to_string());
 
         let path = "/project/oauth2/box".to_string();
-
-        self.client
-            .call(Method::PATCH, &path, Some(api_headers), Some(params))
-            .await
-    }
-
-    /// Update the project OAuth2 Clerk configuration.
-    pub async fn update_o_auth2_clerk(
-        &self,
-        client_id: Option<&str>,
-        client_secret: Option<&str>,
-        endpoint: Option<&str>,
-        enabled: Option<bool>,
-    ) -> crate::error::Result<crate::models::OAuth2Clerk> {
-        let mut params = HashMap::new();
-        if let Some(value) = client_id {
-            params.insert("clientId".to_string(), json!(value));
-        }
-        if let Some(value) = client_secret {
-            params.insert("clientSecret".to_string(), json!(value));
-        }
-        if let Some(value) = endpoint {
-            params.insert("endpoint".to_string(), json!(value));
-        }
-        if let Some(value) = enabled {
-            params.insert("enabled".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("content-type".to_string(), "application/json".to_string());
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let path = "/project/oauth2/clerk".to_string();
 
         self.client
             .call(Method::PATCH, &path, Some(api_headers), Some(params))
@@ -2330,34 +2270,6 @@ impl Project {
             .await
     }
 
-    /// Update the project OAuth2 Supabase configuration.
-    pub async fn update_o_auth2_supabase(
-        &self,
-        client_id: Option<&str>,
-        client_secret: Option<&str>,
-        enabled: Option<bool>,
-    ) -> crate::error::Result<crate::models::OAuth2Supabase> {
-        let mut params = HashMap::new();
-        if let Some(value) = client_id {
-            params.insert("clientId".to_string(), json!(value));
-        }
-        if let Some(value) = client_secret {
-            params.insert("clientSecret".to_string(), json!(value));
-        }
-        if let Some(value) = enabled {
-            params.insert("enabled".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("content-type".to_string(), "application/json".to_string());
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let path = "/project/oauth2/supabase".to_string();
-
-        self.client
-            .call(Method::PATCH, &path, Some(api_headers), Some(params))
-            .await
-    }
-
     /// Update the project OAuth2 TikTok configuration.
     pub async fn update_o_auth2_tik_tok(
         &self,
@@ -2851,8 +2763,8 @@ impl Project {
             .await
     }
 
-    /// List the platforms and their configurations for the current project. A
-    /// platform ID missing from this list may still be in use by another project.
+    /// Get a list of all platforms in the project. This endpoint returns an array
+    /// of all platforms and their configurations.
     pub async fn list_platforms(
         &self,
         queries: Option<Vec<String>>,

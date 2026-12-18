@@ -51,17 +51,6 @@ pub struct Domain {
     #[serde(rename = "transferStatus")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transfer_status: Option<crate::enums::DomainTransferStatusEnum>,
-    /// Registrant email address that still has to be confirmed. Null when no
-    /// verification is pending.
-    #[serde(rename = "registrantVerificationEmail")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub registrant_verification_email: Option<String>,
-    /// Date by which the registrant must confirm their email address, in ISO 8601
-    /// format. The domain can be suspended once it passes. Null when no
-    /// verification is pending.
-    #[serde(rename = "registrantVerificationDeadline")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub registrant_verification_deadline: Option<String>,
     /// Team ID.
     #[serde(rename = "teamId")]
     #[serde(default = "default_team_id")]
@@ -183,34 +172,6 @@ impl Domain {
     /// Get transfer_status
     pub fn transfer_status(&self) -> Option<&crate::enums::DomainTransferStatusEnum> {
         self.transfer_status.as_ref()
-    }
-
-    /// Set registrant_verification_email
-    pub fn set_registrant_verification_email(
-        mut self,
-        registrant_verification_email: String,
-    ) -> Self {
-        self.registrant_verification_email = Some(registrant_verification_email);
-        self
-    }
-
-    /// Get registrant_verification_email
-    pub fn registrant_verification_email(&self) -> Option<&String> {
-        self.registrant_verification_email.as_ref()
-    }
-
-    /// Set registrant_verification_deadline
-    pub fn set_registrant_verification_deadline(
-        mut self,
-        registrant_verification_deadline: String,
-    ) -> Self {
-        self.registrant_verification_deadline = Some(registrant_verification_deadline);
-        self
-    }
-
-    /// Get registrant_verification_deadline
-    pub fn registrant_verification_deadline(&self) -> Option<&String> {
-        self.registrant_verification_deadline.as_ref()
     }
 
     /// Get team_id

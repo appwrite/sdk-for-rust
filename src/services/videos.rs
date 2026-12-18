@@ -106,21 +106,8 @@ impl Videos {
 
     /// Get a list of video encode codecs enabled on this instance. Each codec
     /// includes the output formats it may be packaged into.
-    pub async fn list_codecs(
-        &self,
-        queries: Option<Vec<String>>,
-        total: Option<bool>,
-    ) -> crate::error::Result<crate::models::VideoCodecList> {
-        let mut params = HashMap::new();
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
-        }
-        if let Some(value) = total {
-            params.insert("total".to_string(), json!(value));
-        }
+    pub async fn list_codecs(&self) -> crate::error::Result<crate::models::VideoCodecList> {
+        let params = HashMap::new();
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
 

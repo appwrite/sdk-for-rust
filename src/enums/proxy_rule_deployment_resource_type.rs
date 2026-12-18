@@ -9,8 +9,6 @@ pub enum ProxyRuleDeploymentResourceType {
     Site,
     #[serde(rename = "dedicatedDatabase")]
     DedicatedDatabase,
-    #[serde(rename = "sandbox")]
-    Sandbox,
 }
 
 impl ProxyRuleDeploymentResourceType {
@@ -20,7 +18,6 @@ impl ProxyRuleDeploymentResourceType {
             ProxyRuleDeploymentResourceType::Function => "function",
             ProxyRuleDeploymentResourceType::Site => "site",
             ProxyRuleDeploymentResourceType::DedicatedDatabase => "dedicatedDatabase",
-            ProxyRuleDeploymentResourceType::Sandbox => "sandbox",
         }
     }
 }

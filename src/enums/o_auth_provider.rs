@@ -17,16 +17,12 @@ pub enum OAuthProvider {
     Authentik,
     #[serde(rename = "autodesk")]
     Autodesk,
-    #[serde(rename = "bird")]
-    Bird,
     #[serde(rename = "bitbucket")]
     Bitbucket,
     #[serde(rename = "bitly")]
     Bitly,
     #[serde(rename = "box")]
     Box,
-    #[serde(rename = "clerk")]
-    Clerk,
     #[serde(rename = "cloudflare")]
     Cloudflare,
     #[serde(rename = "dailymotion")]
@@ -105,8 +101,6 @@ pub enum OAuthProvider {
     Strava,
     #[serde(rename = "stripe")]
     Stripe,
-    #[serde(rename = "supabase")]
-    Supabase,
     #[serde(rename = "tiktok")]
     Tiktok,
     #[serde(rename = "tradeshift")]
@@ -154,11 +148,9 @@ impl OAuthProvider {
             OAuthProvider::Auth0 => "auth0",
             OAuthProvider::Authentik => "authentik",
             OAuthProvider::Autodesk => "autodesk",
-            OAuthProvider::Bird => "bird",
             OAuthProvider::Bitbucket => "bitbucket",
             OAuthProvider::Bitly => "bitly",
             OAuthProvider::Box => "box",
-            OAuthProvider::Clerk => "clerk",
             OAuthProvider::Cloudflare => "cloudflare",
             OAuthProvider::Dailymotion => "dailymotion",
             OAuthProvider::Discord => "discord",
@@ -198,7 +190,6 @@ impl OAuthProvider {
             OAuthProvider::Spotify => "spotify",
             OAuthProvider::Strava => "strava",
             OAuthProvider::Stripe => "stripe",
-            OAuthProvider::Supabase => "supabase",
             OAuthProvider::Tiktok => "tiktok",
             OAuthProvider::Tradeshift => "tradeshift",
             OAuthProvider::TradeshiftBox => "tradeshiftBox",

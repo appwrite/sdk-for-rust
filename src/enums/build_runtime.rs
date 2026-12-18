@@ -69,12 +69,6 @@ pub enum BuildRuntime {
     PythonMl312,
     #[serde(rename = "python-ml-3.13")]
     PythonMl313,
-    #[serde(rename = "deno-1.21")]
-    Deno121,
-    #[serde(rename = "deno-1.24")]
-    Deno124,
-    #[serde(rename = "deno-1.35")]
-    Deno135,
     #[serde(rename = "deno-1.40")]
     Deno140,
     #[serde(rename = "deno-1.46")]
@@ -125,8 +119,6 @@ pub enum BuildRuntime {
     Dotnet80,
     #[serde(rename = "dotnet-10")]
     Dotnet10,
-    #[serde(rename = "dotnet-11")]
-    Dotnet11,
     #[serde(rename = "java-8.0")]
     Java80,
     #[serde(rename = "java-11.0")]
@@ -141,8 +133,6 @@ pub enum BuildRuntime {
     Java22,
     #[serde(rename = "java-25")]
     Java25,
-    #[serde(rename = "java-27")]
-    Java27,
     #[serde(rename = "swift-5.5")]
     Swift55,
     #[serde(rename = "swift-5.8")]
@@ -163,8 +153,6 @@ pub enum BuildRuntime {
     Kotlin20,
     #[serde(rename = "kotlin-2.3")]
     Kotlin23,
-    #[serde(rename = "kotlin-2.5")]
-    Kotlin25,
     #[serde(rename = "cpp-17")]
     Cpp17,
     #[serde(rename = "cpp-20")]
@@ -252,9 +240,6 @@ impl BuildRuntime {
             BuildRuntime::PythonMl311 => "python-ml-3.11",
             BuildRuntime::PythonMl312 => "python-ml-3.12",
             BuildRuntime::PythonMl313 => "python-ml-3.13",
-            BuildRuntime::Deno121 => "deno-1.21",
-            BuildRuntime::Deno124 => "deno-1.24",
-            BuildRuntime::Deno135 => "deno-1.35",
             BuildRuntime::Deno140 => "deno-1.40",
             BuildRuntime::Deno146 => "deno-1.46",
             BuildRuntime::Deno20 => "deno-2.0",
@@ -280,7 +265,6 @@ impl BuildRuntime {
             BuildRuntime::Dotnet70 => "dotnet-7.0",
             BuildRuntime::Dotnet80 => "dotnet-8.0",
             BuildRuntime::Dotnet10 => "dotnet-10",
-            BuildRuntime::Dotnet11 => "dotnet-11",
             BuildRuntime::Java80 => "java-8.0",
             BuildRuntime::Java110 => "java-11.0",
             BuildRuntime::Java170 => "java-17.0",
@@ -288,7 +272,6 @@ impl BuildRuntime {
             BuildRuntime::Java210 => "java-21.0",
             BuildRuntime::Java22 => "java-22",
             BuildRuntime::Java25 => "java-25",
-            BuildRuntime::Java27 => "java-27",
             BuildRuntime::Swift55 => "swift-5.5",
             BuildRuntime::Swift58 => "swift-5.8",
             BuildRuntime::Swift59 => "swift-5.9",
@@ -299,7 +282,6 @@ impl BuildRuntime {
             BuildRuntime::Kotlin19 => "kotlin-1.9",
             BuildRuntime::Kotlin20 => "kotlin-2.0",
             BuildRuntime::Kotlin23 => "kotlin-2.3",
-            BuildRuntime::Kotlin25 => "kotlin-2.5",
             BuildRuntime::Cpp17 => "cpp-17",
             BuildRuntime::Cpp20 => "cpp-20",
             BuildRuntime::Bun10 => "bun-1.0",

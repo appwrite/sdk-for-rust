@@ -29,11 +29,6 @@ pub struct Team {
     /// Team preferences as a key-value object
     #[serde(rename = "prefs")]
     pub prefs: crate::models::Preferences,
-    /// Whether members on the team's verified domains must reach it through single
-    /// sign-on. Owners are exempt and can always sign in with any method.
-    #[serde(rename = "ssoRequired")]
-    #[serde(default = "default_sso_required")]
-    pub sso_required: bool,
 }
 
 fn default_id() -> String {
@@ -54,10 +49,6 @@ fn default_name() -> String {
 
 fn default_total() -> i64 {
     0
-}
-
-fn default_sso_required() -> bool {
-    false
 }
 
 impl Team {
@@ -90,11 +81,6 @@ impl Team {
     pub fn prefs(&self) -> &crate::models::Preferences {
         &self.prefs
     }
-
-    /// Get sso_required
-    pub fn sso_required(&self) -> &bool {
-        &self.sso_required
-    }
 }
 
 #[cfg(test)]
@@ -110,7 +96,6 @@ mod tests {
         let _ = _model.name();
         let _ = _model.total();
         let _ = _model.prefs();
-        let _ = _model.sso_required();
     }
 
     #[test]

@@ -86,10 +86,6 @@ impl Functions {
         deployment_retention: Option<i64>,
         interval: Option<i64>,
         description: Option<&str>,
-        provider_comments: Option<bool>,
-        provider_deployments: Option<bool>,
-        provider_statuses: Option<bool>,
-        framework: Option<&str>,
     ) -> crate::error::Result<crate::models::Function> {
         let mut params = HashMap::new();
         params.insert("functionId".to_string(), json!(function_id.into()));
@@ -170,18 +166,6 @@ impl Functions {
         if let Some(value) = description {
             params.insert("description".to_string(), json!(value));
         }
-        if let Some(value) = provider_comments {
-            params.insert("providerComments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_deployments {
-            params.insert("providerDeployments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_statuses {
-            params.insert("providerStatuses".to_string(), json!(value));
-        }
-        if let Some(value) = framework {
-            params.insert("framework".to_string(), json!(value));
-        }
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -193,48 +177,14 @@ impl Functions {
             .await
     }
 
-    /// List the web frameworks functions can run on this server, such as Express,
-    /// with the runtimes each one supports.
-    pub async fn list_frameworks(
-        &self,
-        queries: Option<Vec<String>>,
-        total: Option<bool>,
-    ) -> crate::error::Result<crate::models::FunctionFrameworkList> {
-        let mut params = HashMap::new();
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
-        }
-        if let Some(value) = total {
-            params.insert("total".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let path = "/functions/frameworks".to_string();
-
-        self.client
-            .call(Method::GET, &path, Some(api_headers), Some(params))
-            .await
-    }
-
     /// Get a list of all runtimes that are currently active on your instance.
     pub async fn list_runtimes(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::RuntimeList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -325,10 +275,6 @@ impl Functions {
         deployment_retention: Option<i64>,
         interval: Option<i64>,
         description: Option<&str>,
-        provider_comments: Option<bool>,
-        provider_deployments: Option<bool>,
-        provider_statuses: Option<bool>,
-        framework: Option<&str>,
         email_enabled: Option<bool>,
     ) -> crate::error::Result<crate::models::Function> {
         let mut params = HashMap::new();
@@ -410,18 +356,6 @@ impl Functions {
         }
         if let Some(value) = description {
             params.insert("description".to_string(), json!(value));
-        }
-        if let Some(value) = provider_comments {
-            params.insert("providerComments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_deployments {
-            params.insert("providerDeployments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_statuses {
-            params.insert("providerStatuses".to_string(), json!(value));
-        }
-        if let Some(value) = framework {
-            params.insert("framework".to_string(), json!(value));
         }
         if let Some(value) = email_enabled {
             params.insert("emailEnabled".to_string(), json!(value));
@@ -555,9 +489,9 @@ impl Functions {
     /// version of your code function. To execute your newly uploaded code, you'll
     /// need to update the function's deployment to use your new deployment UID.
     ///
-    /// This endpoint accepts a tar or tar.gz file containing your code. Make sure
-    /// to include any dependencies your code has within the archive. You can learn
-    /// more about code packaging in the [Appwrite Cloud Functions
+    /// This endpoint accepts a tar.gz file compressed with your code. Make sure to
+    /// include any dependencies your code has within the compressed file. You can
+    /// learn more about code packaging in the [Appwrite Cloud Functions
     /// tutorial](https://appwrite.io/docs/functions).
     ///
     /// Use the "command" param to set the entrypoint used to execute your code.

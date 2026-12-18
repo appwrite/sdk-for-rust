@@ -11,7 +11,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let analytics = Analytics::new(&client);
 
-    analytics.create_event(
+    let result = analytics.create_event(
         "<PROPERTY_ID>",
         "<NAME>",
         "https://example.com",
@@ -27,6 +27,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("<USER_AGENT>"), // optional
         Some(false) // optional
     ).await?;
+
+    let _ = result;
 
     Ok(())
 }

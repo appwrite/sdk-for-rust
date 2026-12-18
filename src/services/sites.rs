@@ -83,9 +83,6 @@ impl Sites {
         deployment_retention: Option<i64>,
         scopes: Option<Vec<crate::enums::ProjectKeyScopes>>,
         description: Option<&str>,
-        provider_comments: Option<bool>,
-        provider_deployments: Option<bool>,
-        provider_statuses: Option<bool>,
     ) -> crate::error::Result<crate::models::Site> {
         let mut params = HashMap::new();
         params.insert("siteId".to_string(), json!(site_id.into()));
@@ -161,15 +158,6 @@ impl Sites {
         if let Some(value) = description {
             params.insert("description".to_string(), json!(value));
         }
-        if let Some(value) = provider_comments {
-            params.insert("providerComments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_deployments {
-            params.insert("providerDeployments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_statuses {
-            params.insert("providerStatuses".to_string(), json!(value));
-        }
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -186,17 +174,10 @@ impl Sites {
     pub async fn list_frameworks(
         &self,
         total: Option<bool>,
-        queries: Option<Vec<String>>,
     ) -> crate::error::Result<crate::models::FrameworkList> {
         let mut params = HashMap::new();
         if let Some(value) = total {
             params.insert("total".to_string(), json!(value));
-        }
-        if let Some(value) = queries {
-            params.insert(
-                "queries".to_string(),
-                json!(value.into_iter().map(|s| s.into()).collect::<Vec<String>>()),
-            );
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -288,9 +269,6 @@ impl Sites {
         deployment_retention: Option<i64>,
         scopes: Option<Vec<crate::enums::ProjectKeyScopes>>,
         description: Option<&str>,
-        provider_comments: Option<bool>,
-        provider_deployments: Option<bool>,
-        provider_statuses: Option<bool>,
     ) -> crate::error::Result<crate::models::Site> {
         let mut params = HashMap::new();
         params.insert("name".to_string(), json!(name.into()));
@@ -366,15 +344,6 @@ impl Sites {
         }
         if let Some(value) = description {
             params.insert("description".to_string(), json!(value));
-        }
-        if let Some(value) = provider_comments {
-            params.insert("providerComments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_deployments {
-            params.insert("providerDeployments".to_string(), json!(value));
-        }
-        if let Some(value) = provider_statuses {
-            params.insert("providerStatuses".to_string(), json!(value));
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());

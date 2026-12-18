@@ -16,7 +16,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("transaction"), // optional
         Some(10), // optional
         Some(1), // optional
-        Some(false) // optional
+        Some(false), // optional
+        Some("<POOLER_CPU_REQUEST>"), // optional
+        Some("<POOLER_CPU_LIMIT>"), // optional
+        Some("<POOLER_MEMORY_REQUEST>"), // optional
+        Some("<POOLER_MEMORY_LIMIT>") // optional
     ).await?;
 
     let _ = result;

@@ -12,8 +12,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let locale = Locale::new(&client);
 
     let result = locale.list_codes(
-        Some(false), // optional
-        Some(vec![]) // optional
+        Some(false) // optional
     ).await?;
 
     let _ = result;

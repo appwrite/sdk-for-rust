@@ -26,11 +26,6 @@ pub struct AdditionalResource {
     #[serde(rename = "value")]
     #[serde(default = "default_value")]
     pub value: i64,
-    /// Number of base units in one billed unit, such as bytes in a GB. Set only
-    /// for resources measured in a smaller unit than they are billed in.
-    #[serde(rename = "multiplier")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub multiplier: Option<i64>,
     /// Description on invoice
     #[serde(rename = "invoiceDesc")]
     #[serde(default = "default_invoice_desc")]
@@ -85,17 +80,6 @@ impl AdditionalResource {
     /// Get value
     pub fn value(&self) -> &i64 {
         &self.value
-    }
-
-    /// Set multiplier
-    pub fn set_multiplier(mut self, multiplier: i64) -> Self {
-        self.multiplier = Some(multiplier);
-        self
-    }
-
-    /// Get multiplier
-    pub fn multiplier(&self) -> Option<&i64> {
-        self.multiplier.as_ref()
     }
 
     /// Get invoice_desc

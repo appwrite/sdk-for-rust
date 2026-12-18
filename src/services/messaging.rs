@@ -279,7 +279,6 @@ impl Messaging {
         critical: Option<bool>,
         priority: Option<crate::enums::MessagePriority>,
         channel_id: Option<&str>,
-        mutable_content: Option<bool>,
     ) -> crate::error::Result<crate::models::Message> {
         let mut params = HashMap::new();
         params.insert("messageId".to_string(), json!(message_id.into()));
@@ -349,9 +348,6 @@ impl Messaging {
         if let Some(value) = channel_id {
             params.insert("channelId".to_string(), json!(value));
         }
-        if let Some(value) = mutable_content {
-            params.insert("mutableContent".to_string(), json!(value));
-        }
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());
         api_headers.insert("accept".to_string(), "application/json".to_string());
@@ -389,7 +385,6 @@ impl Messaging {
         critical: Option<bool>,
         priority: Option<crate::enums::MessagePriority>,
         channel_id: Option<&str>,
-        mutable_content: Option<bool>,
     ) -> crate::error::Result<crate::models::Message> {
         let mut params = HashMap::new();
         if let Some(value) = topics {
@@ -457,9 +452,6 @@ impl Messaging {
         }
         if let Some(value) = channel_id {
             params.insert("channelId".to_string(), json!(value));
-        }
-        if let Some(value) = mutable_content {
-            params.insert("mutableContent".to_string(), json!(value));
         }
         let mut api_headers = HashMap::new();
         api_headers.insert("content-type".to_string(), "application/json".to_string());
@@ -1909,83 +1901,6 @@ impl Messaging {
         }
 
         let path = "/messaging/providers/telesign/{providerId}"
-            .to_string()
-            .replace("{providerId}", &Client::encode_path(&provider_id));
-
-        self.client
-            .call(Method::PATCH, &path, Some(api_headers), Some(params))
-            .await
-    }
-
-    /// Create a new Telnyx provider.
-    pub async fn create_telnyx_provider(
-        &self,
-        provider_id: impl Into<String>,
-        name: impl Into<String>,
-        from: Option<&str>,
-        api_key: Option<&str>,
-        enabled: Option<bool>,
-    ) -> crate::error::Result<crate::models::Provider> {
-        let mut params = HashMap::new();
-        params.insert("providerId".to_string(), json!(provider_id.into()));
-        params.insert("name".to_string(), json!(name.into()));
-        if let Some(value) = from {
-            params.insert("from".to_string(), json!(value));
-        }
-        if let Some(value) = api_key {
-            params.insert("apiKey".to_string(), json!(value));
-        }
-        if let Some(value) = enabled {
-            params.insert("enabled".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("content-type".to_string(), "application/json".to_string());
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let path = "/messaging/providers/telnyx".to_string();
-
-        self.client
-            .call(Method::POST, &path, Some(api_headers), Some(params))
-            .await
-    }
-
-    /// Update the Telnyx provider.
-    pub async fn update_telnyx_provider(
-        &self,
-        provider_id: impl Into<String>,
-        name: Option<&str>,
-        enabled: Option<bool>,
-        api_key: Option<&str>,
-        from: Option<&str>,
-    ) -> crate::error::Result<crate::models::Provider> {
-        let mut params = HashMap::new();
-        if let Some(value) = name {
-            params.insert("name".to_string(), json!(value));
-        }
-        if let Some(value) = enabled {
-            params.insert("enabled".to_string(), json!(value));
-        }
-        if let Some(value) = api_key {
-            params.insert("apiKey".to_string(), json!(value));
-        }
-        if let Some(value) = from {
-            params.insert("from".to_string(), json!(value));
-        }
-        let mut api_headers = HashMap::new();
-        api_headers.insert("content-type".to_string(), "application/json".to_string());
-        api_headers.insert("accept".to_string(), "application/json".to_string());
-
-        let provider_id = provider_id.into();
-        if provider_id.is_empty() {
-            return Err(crate::error::AppwriteError::new(
-                0,
-                "Missing required parameter: \"providerId\"",
-                None,
-                String::new(),
-            ));
-        }
-
-        let path = "/messaging/providers/telnyx/{providerId}"
             .to_string()
             .replace("{providerId}", &Client::encode_path(&provider_id));
 
